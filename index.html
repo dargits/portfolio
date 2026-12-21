@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="no-js">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="vi" href="https://shyit.id.vn/">
 <link rel="alternate" hreflang="en" href="https://shyit.id.vn/en/">
 <link rel="alternate" hreflang="x-default" href="https://shyit.id.vn/">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#070913">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Bàn Hữu Sự — Web Developer | Portfolio">
 <meta property="og:description" content="Portfolio của Bàn Hữu Sự, sinh viên năm cuối CNTT tại ICTU (Thái Nguyên): dự án web, tự động hóa trình duyệt với Playwright và tìm hiểu bảo mật web.">
@@ -18,98 +18,170 @@
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Bàn Hữu Sự", "alternateName": "Ban Huu Su", "url": "https://shyit.id.vn/", "jobTitle": "Web Developer", "email": "mailto:imshydev@gmail.com", "image": "https://shyit.id.vn/assets/img/avatar.webp", "address": {"@type": "PostalAddress", "addressLocality": "Thái Nguyên", "addressCountry": "VN"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "ICTU"}, "sameAs": ["https://github.com/dargits"]}</script>
 <script src="/assets/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
-<header class="nav">
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<canvas class="bg-canvas" aria-hidden="true"></canvas>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav" id="site-header">
   <div class="container">
-    <a class="brand" href="/"><span class="logo">HS</span>Bàn Hữu Sự</a>
-    <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
-    <ul class="menu" id="menu"><li><a href="#du-an">Dự án</a></li><li><a href="#ai">Cách làm việc</a></li><li><a href="#ky-nang">Kỹ năng</a></li><li><a href="#hanh-trinh">Hành trình</a></li><li><a href="#lien-he">Liên hệ</a></li><li><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></li></ul>
+    <a class="brand" href="/"><span class="logo">HS</span><span>Bàn Hữu Sự</span></a>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Mở menu">
+      <span class="icon-open"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></span>
+      <span class="icon-close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></span>
+    </button>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+        <li><a class="nav-link" href="#du-an">Dự án</a></li><li><a class="nav-link" href="#ai">Cách làm việc</a></li><li><a class="nav-link" href="#ky-nang">Kỹ năng</a></li><li><a class="nav-link" href="#hanh-trinh">Hành trình</a></li><li><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+        <li><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
+
 <main id="main">
   <section class="hero">
-    <div class="container">
-      <div>
-        <span class="badge"><span class="dot"></span>Đang tìm cơ hội thực tập</span>
-        <h1>Xin chào, mình là <span class="grad">Bàn Hữu Sự</span></h1>
-        <p class="lead">Sinh viên năm cuối ngành Công nghệ thông tin tại ICTU. Mình thích làm web, tự động hóa trình duyệt và đang tìm hiểu bảo mật web. Các dự án bên dưới mình làm cùng AI coding agent, còn phần yêu cầu, review, kiểm thử, triển khai và sửa lỗi là việc của mình.</p>
-        <div class="cta">
-          <a class="btn primary" href="#du-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v11.2l4.6-4.6L19 12l-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg>Xem dự án</a>
-          <a class="btn" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a class="btn" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>Gửi email</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge hero-anim" style="--d:0ms"><span class="dot"></span>Đang tìm cơ hội thực tập</span>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner" style="--d:80ms">Xin chào, mình là</span></span>
+          <span class="line-mask"><span class="line-inner grad" style="--d:180ms">Bàn Hữu Sự</span></span>
+        </h1>
+        <p class="hero-role hero-anim" style="--d:260ms">
+          <span class="role-prefix">Tập trung vào</span>
+          <span class="role-rotator" data-roles="[&quot;Web Developer&quot;, &quot;Tự động hóa với Playwright&quot;, &quot;Tìm hiểu bảo mật web&quot;]">Web Developer</span>
+        </p>
+        <p class="lead hero-anim" style="--d:340ms">Sinh viên năm cuối ngành Công nghệ thông tin tại ICTU. Mình thích làm web, tự động hóa trình duyệt và đang tìm hiểu bảo mật web. Các dự án bên dưới mình làm cùng AI coding agent, còn phần yêu cầu, review, kiểm thử, triển khai và sửa lỗi là việc của mình.</p>
+        <div class="cta hero-anim" style="--d:420ms">
+          <a class="btn primary" data-magnetic href="#du-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v11.2l4.6-4.6L19 12l-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg><span>Xem dự án</span></a>
+          <a class="btn ghost" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+          <a class="btn ghost" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zm1.6-.2L12 11.2 18.4 7H5.6z"/></svg><span>Gửi email</span></a>
         </div>
       </div>
-      <div class="avatar-card">
-        <img src="/assets/img/avatar.webp" alt="Bàn Hữu Sự" width="220" height="220">
-        <div class="name">Bàn Hữu Sự</div>
-        <div class="where">Web Developer · Thái Nguyên, Việt Nam</div>
+      <div class="hero-visual hero-anim" style="--d:220ms">
+        <div class="avatar-card" data-tilt>
+          <div class="avatar-ring">
+            <img src="/assets/img/avatar.webp" alt="Bàn Hữu Sự" width="220" height="220" fetchpriority="high">
+          </div>
+          <div class="avatar-name">Bàn Hữu Sự</div>
+          <div class="avatar-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Thái Nguyên, Việt Nam</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <a class="scroll-cue" href="#du-an">
+        <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+        <span>Cuộn xuống để khám phá</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="facts-section" aria-label="Highlights">
+    <div class="container facts"><div class="card fact reveal" data-delay="0"><b class="fact-val" data-count="3.66" data-dec="2" data-suffix="/4.0">3.66/4.0</b><span>GPA tại ICTU</span></div><div class="card fact reveal" data-delay="80"><b class="fact-val">Giải Ba</b><span>ICTU Online Judge 2024</span></div><div class="card fact reveal" data-delay="160"><b class="fact-val" data-count="2" data-dec="0" data-suffix=" sản phẩm">2 sản phẩm</b><span>đang chạy thật trên AWS</span></div><div class="card fact reveal" data-delay="240"><b class="fact-val">6/2026</b><span>bắt đầu thực tập tại CodeGym</span></div></div>
+  </section>
+
+  <section id="du-an" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Dự án nổi bật</p>
+        <h2>Những gì mình đã xây dựng</h2>
+        <p class="sub">Cả hai dự án đều có mã nguồn công khai trên GitHub và đang chạy thật trên AWS EC2.</p>
+      </div>
+      <div class="projects"><article class="project-case reveal"><div class="project-visual"><div class="project-media" data-tilt><div class="browser-frame"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">websec.shyit.id.vn/vi</span></div><div class="gallery-stage" data-gallery><img class="gallery-img is-active" data-slide="0" src="/assets/img/websec-home.webp" alt="Trang chủ WebSec Check" width="1200" height="743" loading="lazy" decoding="async"><img class="gallery-img" data-slide="1" src="/assets/img/websec-result.webp" alt="Kết quả chấm điểm cấu hình bảo mật A–F trên WebSec Check" width="1200" height="743" loading="lazy" decoding="async"><img class="gallery-img" data-slide="2" src="/assets/img/websec-fingerprint.webp" alt="Trang kiểm tra dấu vân tay trình duyệt và rò rỉ WebRTC" width="1200" height="743" loading="lazy" decoding="async"></div></div><div class="gallery-tabs" role="group" aria-label="WebSec Check screenshots"><button class="gallery-tab is-active" type="button" data-slide="0" aria-pressed="true">Trang chủ</button><button class="gallery-tab" type="button" data-slide="1" aria-pressed="false">Kết quả quét</button><button class="gallery-tab" type="button" data-slide="2" aria-pressed="false">Vân tay &amp; WebRTC</button></div></div></div><div class="project-body"><div class="project-head"><span class="project-num">01</span><span class="project-meta">Dự án cá nhân · 12/2026</span></div><h3>WebSec Check</h3><ul class="project-points"><li>Công cụ dùng Playwright mở website bằng Chromium thật và chấm điểm cấu hình bảo mật A–F: HTTPS, security header, cookie, mixed content, kèm cấu hình gợi ý để sửa.</li><li>Trang kiểm tra rò rỉ IP qua WebRTC, múi giờ và báo cáo dấu vân tay trình duyệt, chạy hoàn toàn phía trình duyệt người dùng.</li><li>Tìm hiểu và áp dụng chống SSRF nhiều lớp; tự cấu hình AppArmor và seccomp để chạy Chromium có sandbox trong Docker.</li><li>Tự deploy lên AWS EC2 qua GitHub Actions và OIDC, tự debug các lỗi khi triển khai.</li></ul><div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">GitHub Actions</span></div><div class="project-links"><a class="btn primary" href="https://websec.shyit.id.vn/vi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6h-2V7.4l-8.3 8.3-1.4-1.4L16.6 6H14V4zM5 6h6v2H7v9h9v-4h2v6H5V6z"/></svg><span>Xem trực tiếp</span></a><a class="btn ghost" href="https://github.com/dargits/websec-check" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>Mã nguồn</span></a></div></div></article><article class="project-case is-reverse reveal"><div class="project-visual"><div class="project-media" data-tilt><div class="browser-frame"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">stay.shyit.id.vn</span></div><div class="gallery-stage" data-gallery><img class="gallery-img is-active" data-slide="0" src="/assets/img/roomi-home.webp" alt="Trang chủ đặt phòng StayAway" width="1200" height="750" loading="lazy" decoding="async"><img class="gallery-img" data-slide="1" src="/assets/img/roomi-room-map.webp" alt="Sơ đồ phòng theo tầng trong trang quản trị StayAway" width="1200" height="750" loading="lazy" decoding="async"></div></div><div class="gallery-tabs" role="group" aria-label="StayAway (Roomi) screenshots"><button class="gallery-tab is-active" type="button" data-slide="0" aria-pressed="true">Trang đặt phòng</button><button class="gallery-tab" type="button" data-slide="1" aria-pressed="false">Sơ đồ phòng</button></div></div></div><div class="project-body"><div class="project-head"><span class="project-num">02</span><span class="project-meta">Dự án nhóm · Thực tập tại CodeGym · 2026</span></div><h3>StayAway (Roomi)</h3><ul class="project-points"><li>Tham gia xây dựng hệ thống quản lý khách sạn, homestay: đặt phòng và kiểm tra trùng lịch, check-in/out, hóa đơn, housekeeping, báo cáo doanh thu.</li><li>Phân quyền 5 vai trò kiểm tra phía server, che CCCD/SĐT theo quyền, xác thực bằng session token lưu phía server.</li><li>Tự cấu hình Docker, CI/CD GitHub Actions và triển khai lên AWS EC2 với HTTPS.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div><div class="project-links"><a class="btn primary" href="https://stay.shyit.id.vn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6h-2V7.4l-8.3 8.3-1.4-1.4L16.6 6H14V4zM5 6h6v2H7v9h9v-4h2v6H5V6z"/></svg><span>Xem trực tiếp</span></a><a class="btn ghost" href="https://github.com/dargits/roomi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>Mã nguồn</span></a></div></div></article></div>
+    </div>
+  </section>
+
+  <section id="ai" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cách làm việc</p>
+        <h2>Làm cùng AI, nhưng tự chịu trách nhiệm</h2>
+        <p class="sub">Mình dùng AI coding agent (Antigravity, Claude) để viết phần lớn code. Điều mình học được nhiều nhất là cách đặt yêu cầu rõ ràng, đọc hiểu và kiểm tra lại những gì AI viết.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="card ai-panel reveal">
+          <h3>Phần mình đảm nhận</h3>
+          <ol class="ai-steps"><li class="ai-step reveal" data-delay="0"><span class="step-idx">01</span><span>Viết yêu cầu chi tiết, chia việc thành từng mốc</span></li><li class="ai-step reveal" data-delay="70"><span class="step-idx">02</span><span>Review code, đặc biệt các phần liên quan bảo mật</span></li><li class="ai-step reveal" data-delay="140"><span class="step-idx">03</span><span>Chạy test, kiểm tra trên server thật trước khi merge</span></li><li class="ai-step reveal" data-delay="210"><span class="step-idx">04</span><span>Tự triển khai, đọc log và sửa lỗi khi sản phẩm chạy</span></li></ol>
+        </div>
+        <div class="terminal reveal" data-terminal>
+          <div class="term-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">Nhật ký lỗi mình đã tự xử lý</span>
+          </div>
+          <div class="term-body">
+            <div class="term-prompt"><span class="prompt-user">su@ec2</span>:<span class="prompt-dir">~</span>$ <span class="term-cmd" data-term-cmd>cat ~/debug-notes.log</span></div>
+            <div class="term-output"><div class="term-line" data-term-line><span class="term-tag">[oidc]</span> <span class="term-msg">GitHub OIDC bị từ chối vì định dạng sub mới có ID</span> <span class="term-ok">ĐÃ XỬ LÝ</span></div><div class="term-line" data-term-line><span class="term-tag">[sandbox]</span> <span class="term-msg">Chromium không chạy với sandbox do AppArmor trên Ubuntu 26.04</span> <span class="term-ok">ĐÃ XỬ LÝ</span></div><div class="term-line" data-term-line><span class="term-tag">[disk]</span> <span class="term-msg">Server hết dung lượng ổ đĩa khi pull Docker image</span> <span class="term-ok">ĐÃ XỬ LÝ</span></div><div class="term-line" data-term-line><span class="term-tag">[proxy]</span> <span class="term-msg">App nhận sai IP người dùng vì cấu hình proxy trong Docker</span> <span class="term-ok">ĐÃ XỬ LÝ</span></div></div>
+            <div class="term-cursor-line" aria-hidden="true"><span class="prompt-user">su@ec2</span>:<span class="prompt-dir">~</span>$ <span class="term-caret"></span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="container facts"><div class="card fact reveal"><b>3.66/4.0</b><span>GPA tại ICTU</span></div><div class="card fact reveal"><b>Giải Ba</b><span>ICTU Online Judge 2024</span></div><div class="card fact reveal"><b>2 sản phẩm</b><span>đang chạy thật trên AWS</span></div><div class="card fact reveal"><b>6/2026</b><span>bắt đầu thực tập tại CodeGym</span></div></div>
-  </section>
-
-  <section id="du-an">
+  <section id="ky-nang" class="section">
     <div class="container">
-      <p class="eyebrow">Dự án</p>
-      <h2>Những gì mình đã làm</h2>
-      <p class="sub">Cả ba dự án đều có mã nguồn công khai trên GitHub. Hai sản phẩm đầu đang chạy thật trên AWS EC2.</p>
-      <div class="projects"><article class="card project reveal"><div class="shot"><img src="/assets/img/websec-home.webp" alt="Trang chủ WebSec Check" width="1200" height="744" loading="lazy" decoding="async"></div><div class="body"><h3>WebSec Check</h3><p class="meta">Dự án cá nhân · 12/2026</p><ul><li>Công cụ dùng Playwright mở website bằng Chromium thật và chấm điểm cấu hình bảo mật A–F: HTTPS, security header, cookie, mixed content, kèm cấu hình gợi ý để sửa.</li><li>Trang kiểm tra rò rỉ IP qua WebRTC, múi giờ và báo cáo dấu vân tay trình duyệt, chạy hoàn toàn phía trình duyệt người dùng.</li><li>Tìm hiểu và áp dụng chống SSRF nhiều lớp; tự cấu hình AppArmor và seccomp để chạy Chromium có sandbox trong Docker.</li><li>Tự deploy lên AWS EC2 qua GitHub Actions và OIDC, tự debug các lỗi khi triển khai.</li></ul><div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">GitHub Actions</span></div><div class="links"><a href="https://websec.shyit.id.vn/vi" target="_blank" rel="noopener">Xem trực tiếp ↗</a><a href="https://github.com/dargits/websec-check" target="_blank" rel="noopener">Mã nguồn ↗</a></div></div></article><article class="card project reveal"><div class="shot empty"><span class="big">PMS</span><span>Hệ thống quản lý cơ sở lưu trú</span></div><div class="body"><h3>StayAway (Roomi)</h3><p class="meta">Dự án nhóm · Thực tập tại CodeGym · 2026</p><ul><li>Tham gia xây dựng hệ thống quản lý khách sạn, homestay: đặt phòng và kiểm tra trùng lịch, check-in/out, hóa đơn, housekeeping, báo cáo doanh thu.</li><li>Phân quyền 5 vai trò kiểm tra phía server, che CCCD/SĐT theo quyền, xác thực bằng session token lưu phía server.</li><li>Tự cấu hình Docker, CI/CD GitHub Actions và triển khai lên AWS EC2 với HTTPS.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div><div class="links"><a href="https://stay.shyit.id.vn" target="_blank" rel="noopener">Xem trực tiếp ↗</a><a href="https://github.com/dargits/roomi" target="_blank" rel="noopener">Mã nguồn ↗</a></div></div></article><article class="card project reveal"><div class="shot empty"><span class="big">/x7Kp2a</span><span>Rút gọn và quản lý URL</span></div><div class="body"><h3>Nexturl</h3><p class="meta">Dự án cá nhân · 5/2026 – 7/2026</p><ul><li>REST API tạo link rút gọn, chuyển hướng và quản lý link theo người dùng; token lưu trên Redis.</li><li>Thống kê lượt click theo IP và quốc gia, đồng bộ số liệu từ Redis sang MySQL mỗi 5 phút.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">Docker</span></div><div class="links"><a href="https://nexturrl.vercel.app/" target="_blank" rel="noopener">Xem trực tiếp ↗</a><a href="https://github.com/dargits/nexturl" target="_blank" rel="noopener">Mã nguồn ↗</a></div></div></article></div>
+      <div class="section-head reveal">
+        <p class="eyebrow">Kỹ năng</p>
+        <h2>Công nghệ mình đã sử dụng</h2>
+      </div>
+      <div class="skills"><div class="card skill reveal" data-delay="0"><div class="skill-head"><h3>Frontend</h3><span class=lvl>cơ bản</span></div><div class="tags"><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>JavaScript</span><span class=tag>TypeScript</span><span class=tag>React</span><span class=tag>Tailwind CSS</span></div></div><div class="card skill reveal" data-delay="60"><div class="skill-head"><h3>Backend</h3></div><div class="tags"><span class=tag>Java</span><span class=tag>Spring Boot</span><span class=tag>PHP</span><span class=tag>Node.js/Express (cơ bản)</span><span class=tag>REST API</span></div></div><div class="card skill reveal" data-delay="120"><div class="skill-head"><h3>Tự động hóa &amp; kiểm thử</h3></div><div class="tags"><span class=tag>Playwright</span><span class=tag>JUnit 5</span><span class=tag>Mockito</span><span class=tag>Vitest</span></div></div><div class="card skill reveal" data-delay="180"><div class="skill-head"><h3>Bảo mật web</h3><span class=lvl>đang tìm hiểu</span></div><div class="tags"><span class=tag>OWASP Top 10</span><span class=tag>SSRF</span><span class=tag>XSS</span><span class=tag>Security headers</span><span class=tag>RBAC</span></div></div><div class="card skill reveal" data-delay="240"><div class="skill-head"><h3>Hạ tầng</h3></div><div class="tags"><span class=tag>Linux</span><span class=tag>Docker</span><span class=tag>Nginx</span><span class=tag>GitHub Actions</span><span class=tag>AWS EC2</span></div></div><div class="card skill reveal" data-delay="300"><div class="skill-head"><h3>Dữ liệu &amp; công cụ</h3></div><div class="tags"><span class=tag>MySQL</span><span class=tag>Git</span><span class=tag>Postman</span><span class=tag>Jira</span></div></div></div>
     </div>
   </section>
 
-  <section id="ai">
+  <section id="hanh-trinh" class="section">
     <div class="container">
-      <p class="eyebrow">Cách làm việc</p>
-      <h2>Làm cùng AI, nhưng tự chịu trách nhiệm</h2>
-      <p class="sub">Mình dùng AI coding agent (Antigravity, Claude) để viết phần lớn code. Điều mình học được nhiều nhất là cách đặt yêu cầu rõ ràng, đọc hiểu và kiểm tra lại những gì AI viết.</p>
-      <div class="ai">
-        <div class="card reveal"><h3>Phần mình làm</h3><ul><li>Viết yêu cầu chi tiết, chia việc thành từng mốc</li><li>Review code, đặc biệt các phần liên quan bảo mật</li><li>Chạy test, kiểm tra trên server thật trước khi merge</li><li>Tự triển khai, đọc log và sửa lỗi khi sản phẩm chạy</li></ul></div>
-        <div class="card reveal"><h3>Vài lỗi mình đã tự xử lý</h3><ul><li>GitHub OIDC bị từ chối vì định dạng sub mới có ID</li><li>Chromium không chạy với sandbox do AppArmor trên Ubuntu 26.04</li><li>Server hết dung lượng ổ đĩa khi pull Docker image</li><li>App nhận sai IP người dùng vì cấu hình proxy trong Docker</li></ul></div>
+      <div class="section-head reveal">
+        <p class="eyebrow">Hành trình</p>
+        <h2>Học tập và kinh nghiệm</h2>
+      </div>
+      <div class="timeline" data-timeline>
+        <div class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></div>
+        <div class="card tl reveal" data-delay="0"><span class="tl-dot" aria-hidden="true"></span><div class="when">6/2026 – nay</div><h3>Thực tập sinh Web Backend · CodeGym</h3><p>Phát triển dự án StayAway theo nhóm, làm việc với Git flow, Jira và pull request.</p></div><div class="card tl reveal" data-delay="100"><span class="tl-dot" aria-hidden="true"></span><div class="when">2023 – 2027</div><h3>Đại học Công nghệ Thông tin và Truyền thông (ICTU)</h3><p>Ngành Công nghệ thông tin, GPA 3.66/4.0. Giải Ba ICTU Online Judge 2024.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="ky-nang">
+  <section id="lien-he" class="section">
     <div class="container">
-      <p class="eyebrow">Kỹ năng</p>
-      <h2>Công nghệ mình đã dùng</h2>
-      <div class="skills"><div class="card skill reveal"><h3>Frontend<span class=lvl>(cơ bản)</span></h3><div class="tags"><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>JavaScript</span><span class=tag>TypeScript</span><span class=tag>React</span><span class=tag>Tailwind CSS</span></div></div><div class="card skill reveal"><h3>Backend</h3><div class="tags"><span class=tag>Java</span><span class=tag>Spring Boot</span><span class=tag>PHP</span><span class=tag>Node.js/Express (cơ bản)</span><span class=tag>REST API</span></div></div><div class="card skill reveal"><h3>Tự động hóa &amp; kiểm thử</h3><div class="tags"><span class=tag>Playwright</span><span class=tag>JUnit 5</span><span class=tag>Mockito</span><span class=tag>Vitest</span></div></div><div class="card skill reveal"><h3>Bảo mật web<span class=lvl>(đang tìm hiểu)</span></h3><div class="tags"><span class=tag>OWASP Top 10</span><span class=tag>SSRF</span><span class=tag>XSS</span><span class=tag>Security headers</span><span class=tag>RBAC</span></div></div><div class="card skill reveal"><h3>Hạ tầng</h3><div class="tags"><span class=tag>Linux</span><span class=tag>Docker</span><span class=tag>Nginx</span><span class=tag>GitHub Actions</span><span class=tag>AWS EC2</span></div></div><div class="card skill reveal"><h3>Dữ liệu &amp; công cụ</h3><div class="tags"><span class=tag>MySQL</span><span class=tag>Redis</span><span class=tag>Git</span><span class=tag>Postman</span><span class=tag>Jira</span></div></div></div>
-    </div>
-  </section>
-
-  <section id="hanh-trinh">
-    <div class="container">
-      <p class="eyebrow">Hành trình</p>
-      <h2>Học tập và kinh nghiệm</h2>
-      <div class="timeline"><div class="card tl reveal"><div class="when">6/2026 – nay</div><h3>Thực tập sinh Web Backend · CodeGym</h3><p>Phát triển dự án StayAway theo nhóm, làm việc với Git flow, Jira và pull request.</p></div><div class="card tl reveal"><div class="when">2023 – 2027</div><h3>Đại học Công nghệ Thông tin và Truyền thông (ICTU)</h3><p>Ngành Công nghệ thông tin, GPA 3.66/4.0. Giải Ba ICTU Online Judge 2024.</p></div></div>
-    </div>
-  </section>
-
-  <section id="lien-he">
-    <div class="container">
-      <div class="card contact reveal">
-        <h2>Cùng làm việc nhé?</h2>
-        <p class="sub" style="margin-inline:auto">Mình đang tìm cơ hội thực tập Web Developer / Automation tại Thái Nguyên. Rất vui được nhận email của bạn.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>imshydev@gmail.com</a>
-          <a class="btn" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>github.com/dargits</a>
+      <div class="contact-wrap reveal">
+        <div class="contact">
+          <p class="eyebrow">Liên hệ</p>
+          <h2>Cùng làm việc nhé?</h2>
+          <p class="sub">Mình đang tìm cơ hội thực tập Web Developer / Automation tại Thái Nguyên. Rất vui được nhận email của bạn.</p>
+          <div class="cta contact-cta">
+            <a class="btn primary lg" data-magnetic href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zm1.6-.2L12 11.2 18.4 7H5.6z"/></svg><span>imshydev@gmail.com</span></a>
+            <button class="btn ghost lg copy-btn" type="button" data-copy="imshydev@gmail.com" data-label="Copy email" data-copied="Đã copy">
+              <span class="copy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6a2 2 0 0 1 2 2v6h2V5H9v2zM5 9v10h10V9H5z"/></svg></span>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.6L5.2 12.3l1.4-1.4 2.9 2.9 7.9-7.9 1.4 1.4z"/></svg></span>
+              <span class="copy-text">Copy email</span>
+            </button>
+            <a class="btn ghost lg" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>github.com/dargits</span></a>
+          </div>
+          <span class="sr-only" role="status" aria-live="polite" id="copy-live"></span>
         </div>
       </div>
     </div>
   </section>
 </main>
+
 <footer>
-  <div class="container"><span>© <span id="year">2026</span> Bàn Hữu Sự</span><span>Trang tĩnh HTML/CSS, lưu trên GitHub Pages</span></div>
+  <div class="container">
+    <span>© <span id="year">2026</span> Bàn Hữu Sự</span>
+    <span>Trang tĩnh HTML/CSS, lưu trên GitHub Pages</span>
+  </div>
 </footer>
+
 <button class="top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
 </body>
 </html>

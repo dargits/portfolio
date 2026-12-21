@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="vi" href="https://shyit.id.vn/">
 <link rel="alternate" hreflang="en" href="https://shyit.id.vn/en/">
 <link rel="alternate" hreflang="x-default" href="https://shyit.id.vn/">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#070913">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ban Huu Su — Web Developer | Portfolio">
 <meta property="og:description" content="Portfolio of Ban Huu Su, a final-year IT student at ICTU (Thai Nguyen, Vietnam): web projects, browser automation with Playwright and learning web security.">
@@ -18,98 +18,170 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Bàn Hữu Sự", "alternateName": "Ban Huu Su", "url": "https://shyit.id.vn/en/", "jobTitle": "Web Developer", "email": "mailto:imshydev@gmail.com", "image": "https://shyit.id.vn/assets/img/avatar.webp", "address": {"@type": "PostalAddress", "addressLocality": "Thái Nguyên", "addressCountry": "VN"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "ICTU"}, "sameAs": ["https://github.com/dargits"]}</script>
 <script src="/assets/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<canvas class="bg-canvas" aria-hidden="true"></canvas>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav" id="site-header">
   <div class="container">
-    <a class="brand" href="/en/"><span class="logo">HS</span>Bàn Hữu Sự</a>
-    <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
-    <ul class="menu" id="menu"><li><a href="#projects">Projects</a></li><li><a href="#ai">How I work</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li><li><a class="lang" href="/" hreflang="vi" lang="vi">VI</a></li></ul>
+    <a class="brand" href="/en/"><span class="logo">HS</span><span>Bàn Hữu Sự</span></a>
+    <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+      <span class="icon-open"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></span>
+      <span class="icon-close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></span>
+    </button>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+        <li><a class="nav-link" href="#projects">Projects</a></li><li><a class="nav-link" href="#ai">How I work</a></li><li><a class="nav-link" href="#skills">Skills</a></li><li><a class="nav-link" href="#journey">Journey</a></li><li><a class="nav-link" href="#contact">Contact</a></li>
+        <li><a class="lang" href="/" hreflang="vi" lang="vi">VI</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
+
 <main id="main">
   <section class="hero">
-    <div class="container">
-      <div>
-        <span class="badge"><span class="dot"></span>Looking for an internship</span>
-        <h1>Hi, I&#x27;m <span class="grad">Ban Huu Su</span></h1>
-        <p class="lead">Final-year Information Technology student at ICTU, Vietnam. I enjoy building web apps and browser automation, and I&#x27;m learning web security. I build my projects together with AI coding agents; writing the requirements, reviewing, testing, deploying and fixing issues is my job.</p>
-        <div class="cta">
-          <a class="btn primary" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v11.2l4.6-4.6L19 12l-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg>See projects</a>
-          <a class="btn" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a class="btn" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>Email me</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge hero-anim" style="--d:0ms"><span class="dot"></span>Looking for an internship</span>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner" style="--d:80ms">Hi, I&#x27;m</span></span>
+          <span class="line-mask"><span class="line-inner grad" style="--d:180ms">Ban Huu Su</span></span>
+        </h1>
+        <p class="hero-role hero-anim" style="--d:260ms">
+          <span class="role-prefix">Focused on</span>
+          <span class="role-rotator" data-roles="[&quot;Web Developer&quot;, &quot;Playwright Automation&quot;, &quot;Learning Web Security&quot;]">Web Developer</span>
+        </p>
+        <p class="lead hero-anim" style="--d:340ms">Final-year Information Technology student at ICTU, Vietnam. I enjoy building web apps and browser automation, and I&#x27;m learning web security. I build my projects together with AI coding agents; writing the requirements, reviewing, testing, deploying and fixing issues is my job.</p>
+        <div class="cta hero-anim" style="--d:420ms">
+          <a class="btn primary" data-magnetic href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v11.2l4.6-4.6L19 12l-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg><span>See projects</span></a>
+          <a class="btn ghost" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+          <a class="btn ghost" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zm1.6-.2L12 11.2 18.4 7H5.6z"/></svg><span>Email me</span></a>
         </div>
       </div>
-      <div class="avatar-card">
-        <img src="/assets/img/avatar.webp" alt="Ban Huu Su" width="220" height="220">
-        <div class="name">Ban Huu Su</div>
-        <div class="where">Web Developer · Thai Nguyen, Vietnam</div>
+      <div class="hero-visual hero-anim" style="--d:220ms">
+        <div class="avatar-card" data-tilt>
+          <div class="avatar-ring">
+            <img src="/assets/img/avatar.webp" alt="Ban Huu Su" width="220" height="220" fetchpriority="high">
+          </div>
+          <div class="avatar-name">Ban Huu Su</div>
+          <div class="avatar-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Thai Nguyen, Vietnam</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <a class="scroll-cue" href="#projects">
+        <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+        <span>Scroll to explore</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="facts-section" aria-label="Highlights">
+    <div class="container facts"><div class="card fact reveal" data-delay="0"><b class="fact-val" data-count="3.66" data-dec="2" data-suffix="/4.0">3.66/4.0</b><span>GPA at ICTU</span></div><div class="card fact reveal" data-delay="80"><b class="fact-val">3rd prize</b><span>ICTU Online Judge 2024</span></div><div class="card fact reveal" data-delay="160"><b class="fact-val" data-count="2" data-dec="0" data-suffix=" products">2 products</b><span>running live on AWS</span></div><div class="card fact reveal" data-delay="240"><b class="fact-val">06/2026</b><span>started internship at CodeGym</span></div></div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected Work</p>
+        <h2>Things I&#x27;ve built</h2>
+        <p class="sub">Both projects are open source on GitHub and running live on AWS EC2.</p>
+      </div>
+      <div class="projects"><article class="project-case reveal"><div class="project-visual"><div class="project-media" data-tilt><div class="browser-frame"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">websec.shyit.id.vn/en</span></div><div class="gallery-stage" data-gallery><img class="gallery-img is-active" data-slide="0" src="/assets/img/websec-home-en.webp" alt="WebSec Check home page" width="1200" height="743" loading="lazy" decoding="async"><img class="gallery-img" data-slide="1" src="/assets/img/websec-result.webp" alt="WebSec Check A–F security configuration scan result" width="1200" height="743" loading="lazy" decoding="async"><img class="gallery-img" data-slide="2" src="/assets/img/websec-fingerprint.webp" alt="Browser fingerprint and WebRTC IP leak report" width="1200" height="743" loading="lazy" decoding="async"></div></div><div class="gallery-tabs" role="group" aria-label="WebSec Check screenshots"><button class="gallery-tab is-active" type="button" data-slide="0" aria-pressed="true">Home</button><button class="gallery-tab" type="button" data-slide="1" aria-pressed="false">Scan Result</button><button class="gallery-tab" type="button" data-slide="2" aria-pressed="false">Fingerprint &amp; WebRTC</button></div></div></div><div class="project-body"><div class="project-head"><span class="project-num">01</span><span class="project-meta">Personal project · Dec 2026</span></div><h3>WebSec Check</h3><ul class="project-points"><li>A tool that opens a website in real Chromium with Playwright and grades its security configuration A–F: HTTPS, security headers, cookies, mixed content, with suggested fixes.</li><li>Pages that check WebRTC IP leaks, timezone consistency and browser fingerprinting, running entirely in the visitor&#x27;s browser.</li><li>Learned and applied multi-layer SSRF protection; configured AppArmor and seccomp to run Chromium with its sandbox inside Docker.</li><li>Deployed to AWS EC2 with GitHub Actions and OIDC, and debugged the deployment issues myself.</li></ul><div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">GitHub Actions</span></div><div class="project-links"><a class="btn primary" href="https://websec.shyit.id.vn/en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6h-2V7.4l-8.3 8.3-1.4-1.4L16.6 6H14V4zM5 6h6v2H7v9h9v-4h2v6H5V6z"/></svg><span>Live demo</span></a><a class="btn ghost" href="https://github.com/dargits/websec-check" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>Source code</span></a></div></div></article><article class="project-case is-reverse reveal"><div class="project-visual"><div class="project-media" data-tilt><div class="browser-frame"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">stay.shyit.id.vn</span></div><div class="gallery-stage" data-gallery><img class="gallery-img is-active" data-slide="0" src="/assets/img/roomi-home.webp" alt="StayAway booking home page" width="1200" height="750" loading="lazy" decoding="async"><img class="gallery-img" data-slide="1" src="/assets/img/roomi-room-map.webp" alt="StayAway admin room map by floor" width="1200" height="750" loading="lazy" decoding="async"></div></div><div class="gallery-tabs" role="group" aria-label="StayAway (Roomi) screenshots"><button class="gallery-tab is-active" type="button" data-slide="0" aria-pressed="true">Booking Home</button><button class="gallery-tab" type="button" data-slide="1" aria-pressed="false">Admin Room Map</button></div></div></div><div class="project-body"><div class="project-head"><span class="project-num">02</span><span class="project-meta">Team project · Internship at CodeGym · 2026</span></div><h3>StayAway (Roomi)</h3><ul class="project-points"><li>Helped build a management system for hotels and homestays: bookings with overlap checks, check-in/out, invoices, housekeeping, revenue reports.</li><li>Five roles checked on the server, masking of ID card and phone numbers by role, server-side session tokens.</li><li>Set up Docker, GitHub Actions CI/CD and deployment to AWS EC2 with HTTPS.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div><div class="project-links"><a class="btn primary" href="https://stay.shyit.id.vn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6h-2V7.4l-8.3 8.3-1.4-1.4L16.6 6H14V4zM5 6h6v2H7v9h9v-4h2v6H5V6z"/></svg><span>Live demo</span></a><a class="btn ghost" href="https://github.com/dargits/roomi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>Source code</span></a></div></div></article></div>
+    </div>
+  </section>
+
+  <section id="ai" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How I work</p>
+        <h2>Working with AI, owning the result</h2>
+        <p class="sub">I use AI coding agents (Antigravity, Claude) to write most of the code. What I learned most is how to give clear requirements and how to read and verify what the AI writes.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="card ai-panel reveal">
+          <h3>My part</h3>
+          <ol class="ai-steps"><li class="ai-step reveal" data-delay="0"><span class="step-idx">01</span><span>Write detailed requirements and split work into milestones</span></li><li class="ai-step reveal" data-delay="70"><span class="step-idx">02</span><span>Review code, especially security-related parts</span></li><li class="ai-step reveal" data-delay="140"><span class="step-idx">03</span><span>Run tests and check on the real server before merging</span></li><li class="ai-step reveal" data-delay="210"><span class="step-idx">04</span><span>Deploy, read logs and fix issues in production</span></li></ol>
+        </div>
+        <div class="terminal reveal" data-terminal>
+          <div class="term-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">Issues I debugged myself</span>
+          </div>
+          <div class="term-body">
+            <div class="term-prompt"><span class="prompt-user">su@ec2</span>:<span class="prompt-dir">~</span>$ <span class="term-cmd" data-term-cmd>cat ~/debug-notes.log</span></div>
+            <div class="term-output"><div class="term-line" data-term-line><span class="term-tag">[oidc]</span> <span class="term-msg">GitHub OIDC rejected because of the new ID-based sub claim</span> <span class="term-ok">FIXED</span></div><div class="term-line" data-term-line><span class="term-tag">[sandbox]</span> <span class="term-msg">Chromium failing to start with its sandbox under AppArmor on Ubuntu 26.04</span> <span class="term-ok">FIXED</span></div><div class="term-line" data-term-line><span class="term-tag">[disk]</span> <span class="term-msg">Server running out of disk while pulling Docker images</span> <span class="term-ok">FIXED</span></div><div class="term-line" data-term-line><span class="term-tag">[proxy]</span> <span class="term-msg">Wrong client IP because of the proxy setup inside Docker</span> <span class="term-ok">FIXED</span></div></div>
+            <div class="term-cursor-line" aria-hidden="true"><span class="prompt-user">su@ec2</span>:<span class="prompt-dir">~</span>$ <span class="term-caret"></span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="container facts"><div class="card fact reveal"><b>3.66/4.0</b><span>GPA at ICTU</span></div><div class="card fact reveal"><b>3rd prize</b><span>ICTU Online Judge 2024</span></div><div class="card fact reveal"><b>2 products</b><span>running live on AWS</span></div><div class="card fact reveal"><b>06/2026</b><span>started internship at CodeGym</span></div></div>
-  </section>
-
-  <section id="projects">
+  <section id="skills" class="section">
     <div class="container">
-      <p class="eyebrow">Projects</p>
-      <h2>Things I&#x27;ve built</h2>
-      <p class="sub">All three projects are open source on GitHub. The first two are running live on AWS EC2.</p>
-      <div class="projects"><article class="card project reveal"><div class="shot"><img src="/assets/img/websec-home-en.webp" alt="WebSec Check home page" width="1200" height="744" loading="lazy" decoding="async"></div><div class="body"><h3>WebSec Check</h3><p class="meta">Personal project · Dec 2026</p><ul><li>A tool that opens a website in real Chromium with Playwright and grades its security configuration A–F: HTTPS, security headers, cookies, mixed content, with suggested fixes.</li><li>Pages that check WebRTC IP leaks, timezone consistency and browser fingerprinting, running entirely in the visitor&#x27;s browser.</li><li>Learned and applied multi-layer SSRF protection; configured AppArmor and seccomp to run Chromium with its sandbox inside Docker.</li><li>Deployed to AWS EC2 with GitHub Actions and OIDC, and debugged the deployment issues myself.</li></ul><div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Playwright</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">GitHub Actions</span></div><div class="links"><a href="https://websec.shyit.id.vn/en" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dargits/websec-check" target="_blank" rel="noopener">Source code ↗</a></div></div></article><article class="card project reveal"><div class="shot empty"><span class="big">PMS</span><span>Property management system</span></div><div class="body"><h3>StayAway (Roomi)</h3><p class="meta">Team project · Internship at CodeGym · 2026</p><ul><li>Helped build a management system for hotels and homestays: bookings with overlap checks, check-in/out, invoices, housekeeping, revenue reports.</li><li>Five roles checked on the server, masking of ID card and phone numbers by role, server-side session tokens.</li><li>Set up Docker, GitHub Actions CI/CD and deployment to AWS EC2 with HTTPS.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div><div class="links"><a href="https://stay.shyit.id.vn" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dargits/roomi" target="_blank" rel="noopener">Source code ↗</a></div></div></article><article class="card project reveal"><div class="shot empty"><span class="big">/x7Kp2a</span><span>URL shortener and manager</span></div><div class="body"><h3>Nexturl</h3><p class="meta">Personal project · May – Jul 2026</p><ul><li>REST API to create short links, redirect and manage links per user; tokens stored in Redis.</li><li>Click statistics by IP and country, synced from Redis to MySQL every 5 minutes.</li></ul><div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">Docker</span></div><div class="links"><a href="https://nexturrl.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/dargits/nexturl" target="_blank" rel="noopener">Source code ↗</a></div></div></article></div>
+      <div class="section-head reveal">
+        <p class="eyebrow">Skills</p>
+        <h2>Technologies I&#x27;ve used</h2>
+      </div>
+      <div class="skills"><div class="card skill reveal" data-delay="0"><div class="skill-head"><h3>Frontend</h3><span class=lvl>basic</span></div><div class="tags"><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>JavaScript</span><span class=tag>TypeScript</span><span class=tag>React</span><span class=tag>Tailwind CSS</span></div></div><div class="card skill reveal" data-delay="60"><div class="skill-head"><h3>Backend</h3></div><div class="tags"><span class=tag>Java</span><span class=tag>Spring Boot</span><span class=tag>PHP</span><span class=tag>Node.js/Express (basic)</span><span class=tag>REST API</span></div></div><div class="card skill reveal" data-delay="120"><div class="skill-head"><h3>Automation &amp; testing</h3></div><div class="tags"><span class=tag>Playwright</span><span class=tag>JUnit 5</span><span class=tag>Mockito</span><span class=tag>Vitest</span></div></div><div class="card skill reveal" data-delay="180"><div class="skill-head"><h3>Web security</h3><span class=lvl>learning</span></div><div class="tags"><span class=tag>OWASP Top 10</span><span class=tag>SSRF</span><span class=tag>XSS</span><span class=tag>Security headers</span><span class=tag>RBAC</span></div></div><div class="card skill reveal" data-delay="240"><div class="skill-head"><h3>Infrastructure</h3></div><div class="tags"><span class=tag>Linux</span><span class=tag>Docker</span><span class=tag>Nginx</span><span class=tag>GitHub Actions</span><span class=tag>AWS EC2</span></div></div><div class="card skill reveal" data-delay="300"><div class="skill-head"><h3>Data &amp; tools</h3></div><div class="tags"><span class=tag>MySQL</span><span class=tag>Git</span><span class=tag>Postman</span><span class=tag>Jira</span></div></div></div>
     </div>
   </section>
 
-  <section id="ai">
+  <section id="journey" class="section">
     <div class="container">
-      <p class="eyebrow">How I work</p>
-      <h2>Working with AI, owning the result</h2>
-      <p class="sub">I use AI coding agents (Antigravity, Claude) to write most of the code. What I learned most is how to give clear requirements and how to read and verify what the AI writes.</p>
-      <div class="ai">
-        <div class="card reveal"><h3>My part</h3><ul><li>Write detailed requirements and split work into milestones</li><li>Review code, especially security-related parts</li><li>Run tests and check on the real server before merging</li><li>Deploy, read logs and fix issues in production</li></ul></div>
-        <div class="card reveal"><h3>Some issues I fixed myself</h3><ul><li>GitHub OIDC rejected because of the new ID-based sub claim</li><li>Chromium failing to start with its sandbox under AppArmor on Ubuntu 26.04</li><li>Server running out of disk while pulling Docker images</li><li>Wrong client IP because of the proxy setup inside Docker</li></ul></div>
+      <div class="section-head reveal">
+        <p class="eyebrow">Journey</p>
+        <h2>Education and experience</h2>
+      </div>
+      <div class="timeline" data-timeline>
+        <div class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></div>
+        <div class="card tl reveal" data-delay="0"><span class="tl-dot" aria-hidden="true"></span><div class="when">Jun 2026 – now</div><h3>Web Backend Intern · CodeGym</h3><p>Building the StayAway project in a team with Git flow, Jira and pull requests.</p></div><div class="card tl reveal" data-delay="100"><span class="tl-dot" aria-hidden="true"></span><div class="when">2023 – 2027</div><h3>University of Information and Communication Technology (ICTU)</h3><p>Information Technology, GPA 3.66/4.0. Third prize, ICTU Online Judge 2024.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="contact" class="section">
     <div class="container">
-      <p class="eyebrow">Skills</p>
-      <h2>Technologies I&#x27;ve used</h2>
-      <div class="skills"><div class="card skill reveal"><h3>Frontend<span class=lvl>(basic)</span></h3><div class="tags"><span class=tag>HTML</span><span class=tag>CSS</span><span class=tag>JavaScript</span><span class=tag>TypeScript</span><span class=tag>React</span><span class=tag>Tailwind CSS</span></div></div><div class="card skill reveal"><h3>Backend</h3><div class="tags"><span class=tag>Java</span><span class=tag>Spring Boot</span><span class=tag>PHP</span><span class=tag>Node.js/Express (basic)</span><span class=tag>REST API</span></div></div><div class="card skill reveal"><h3>Automation &amp; testing</h3><div class="tags"><span class=tag>Playwright</span><span class=tag>JUnit 5</span><span class=tag>Mockito</span><span class=tag>Vitest</span></div></div><div class="card skill reveal"><h3>Web security<span class=lvl>(learning)</span></h3><div class="tags"><span class=tag>OWASP Top 10</span><span class=tag>SSRF</span><span class=tag>XSS</span><span class=tag>Security headers</span><span class=tag>RBAC</span></div></div><div class="card skill reveal"><h3>Infrastructure</h3><div class="tags"><span class=tag>Linux</span><span class=tag>Docker</span><span class=tag>Nginx</span><span class=tag>GitHub Actions</span><span class=tag>AWS EC2</span></div></div><div class="card skill reveal"><h3>Data &amp; tools</h3><div class="tags"><span class=tag>MySQL</span><span class=tag>Redis</span><span class=tag>Git</span><span class=tag>Postman</span><span class=tag>Jira</span></div></div></div>
-    </div>
-  </section>
-
-  <section id="journey">
-    <div class="container">
-      <p class="eyebrow">Journey</p>
-      <h2>Education and experience</h2>
-      <div class="timeline"><div class="card tl reveal"><div class="when">Jun 2026 – now</div><h3>Web Backend Intern · CodeGym</h3><p>Building the StayAway project in a team with Git flow, Jira and pull requests.</p></div><div class="card tl reveal"><div class="when">2023 – 2027</div><h3>University of Information and Communication Technology (ICTU)</h3><p>Information Technology, GPA 3.66/4.0. Third prize, ICTU Online Judge 2024.</p></div></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="card contact reveal">
-        <h2>Let&#x27;s work together?</h2>
-        <p class="sub" style="margin-inline:auto">I&#x27;m looking for a Web Developer / Automation internship in Thai Nguyen. I&#x27;d be happy to hear from you.</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>imshydev@gmail.com</a>
-          <a class="btn" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>github.com/dargits</a>
+      <div class="contact-wrap reveal">
+        <div class="contact">
+          <p class="eyebrow">Contact</p>
+          <h2>Let&#x27;s work together?</h2>
+          <p class="sub">I&#x27;m looking for a Web Developer / Automation internship in Thai Nguyen. I&#x27;d be happy to hear from you.</p>
+          <div class="cta contact-cta">
+            <a class="btn primary lg" data-magnetic href="mailto:imshydev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zm1.6-.2L12 11.2 18.4 7H5.6z"/></svg><span>imshydev@gmail.com</span></a>
+            <button class="btn ghost lg copy-btn" type="button" data-copy="imshydev@gmail.com" data-label="Copy email" data-copied="Copied">
+              <span class="copy-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6a2 2 0 0 1 2 2v6h2V5H9v2zM5 9v10h10V9H5z"/></svg></span>
+              <span class="check-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.6L5.2 12.3l1.4-1.4 2.9 2.9 7.9-7.9 1.4 1.4z"/></svg></span>
+              <span class="copy-text">Copy email</span>
+            </button>
+            <a class="btn ghost lg" href="https://github.com/dargits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><span>github.com/dargits</span></a>
+          </div>
+          <span class="sr-only" role="status" aria-live="polite" id="copy-live"></span>
         </div>
       </div>
     </div>
   </section>
 </main>
+
 <footer>
-  <div class="container"><span>© <span id="year">2026</span> Ban Huu Su</span><span>Static HTML/CSS site hosted on GitHub Pages</span></div>
+  <div class="container">
+    <span>© <span id="year">2026</span> Ban Huu Su</span>
+    <span>Static HTML/CSS site hosted on GitHub Pages</span>
+  </div>
 </footer>
+
 <button class="top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg></button>
 </body>
 </html>
