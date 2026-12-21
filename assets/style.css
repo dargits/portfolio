@@ -1104,6 +1104,13 @@ h2 {
   margin-top: 14px;
 }
 
+.lead-note {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .about-tags-row {
   display: flex;
   flex-wrap: wrap;
@@ -1533,32 +1540,20 @@ h2 {
   margin-bottom: 12px;
 }
 
-.skill-lvl {
-  font-family: var(--font-hand);
-  font-weight: 400;
-  font-size: 17px;
-  color: var(--red);
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.skill-list {
-  list-style: none;
-  display: grid;
-  gap: 6px;
-  font-size: 15px;
-  color: var(--ink-soft);
-}
-
-.skill-list li {
-  position: relative;
-  padding-left: 20px;
-}
-
-.skill-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--red);
-  font-weight: 800;
+.skill-chip {
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 248, 244, 0.85);
+  border: 1.5px solid rgba(22, 22, 22, 0.28);
+  color: var(--ink);
 }
 
 @media (max-width: 900px) {
@@ -1705,20 +1700,28 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.log-tag {
-  font-weight: 700;
-  color: var(--pin-blue);
+.log-x {
+  color: var(--red);
+  font-weight: 800;
 }
 
-.log-ok {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 7px;
-  font-size: 11px;
+.log-prob {
+  color: var(--ink);
+}
+
+.log-arr {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.log-fix {
+  color: #14532d;
+  font-weight: 600;
+}
+
+.log-check {
+  color: #15803d;
   font-weight: 800;
-  background: var(--note-yellow);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
 }
 
 .log-cursor-row {
