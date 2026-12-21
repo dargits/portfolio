@@ -597,8 +597,8 @@ def page(t):
           <defs>
             <path id="badge-circle" d="M 70,70 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"/>
           </defs>
-          <text font-size="9.4" font-weight="700" letter-spacing="1.7" fill="#161616">
-            <textPath href="#badge-circle" startOffset="0%">{e(t["hero_badge"])}{e(t["hero_badge"])}</textPath>
+          <text font-size="9.4" font-weight="700" fill="#161616">
+            <textPath href="#badge-circle" startOffset="0%" textLength="300" lengthAdjust="spacing">{e(t["hero_badge"])}{e(t["hero_badge"])}</textPath>
           </text>
         </svg>
         <span class="stamp-center-dot"></span>
