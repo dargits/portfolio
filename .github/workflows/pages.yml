@@ -1,0 +1,43 @@
+# Deploy the static portfolio to GitHub Pages on every push to main.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check generated pages are up to date
+        run: |
+          python3 build.py
+          git diff --exit-code -- index.html en/index.html || (echo "Run python3 build.py and commit the result" && exit 1)
+
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html en assets favicon.svg robots.txt sitemap.xml 404.html CNAME .nojekyll _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
