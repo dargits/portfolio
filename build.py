@@ -31,7 +31,6 @@ TEXT = {
         "skip": "Bỏ qua tới nội dung",
         "nav": [("#du-an", "Dự án"), ("#ai", "Cách làm việc"), ("#ky-nang", "Kỹ năng"), ("#hanh-trinh", "Hành trình"), ("#lien-he", "Liên hệ")],
         "menu_label": "Mở menu",
-        "badge": "Đang tìm cơ hội thực tập",
         "h1_a": "Xin chào, mình là", "h1_b": "Bàn Hữu Sự",
         "roles": ["Web Developer", "Tự động hóa với Playwright", "Tìm hiểu bảo mật web"],
         "role_prefix": "Tập trung vào",
@@ -121,7 +120,6 @@ TEXT = {
         "copy_email": "Copy email",
         "copied": "Đã copy",
         "footer_left": "© {year} Bàn Hữu Sự",
-        "footer_right": "Trang tĩnh HTML/CSS, lưu trên GitHub Pages",
         "top": "Lên đầu trang",
     },
     "en": {
@@ -131,7 +129,6 @@ TEXT = {
         "skip": "Skip to content",
         "nav": [("#projects", "Projects"), ("#ai", "How I work"), ("#skills", "Skills"), ("#journey", "Journey"), ("#contact", "Contact")],
         "menu_label": "Open menu",
-        "badge": "Looking for an internship",
         "h1_a": "Hi, I'm", "h1_b": "Ban Huu Su",
         "roles": ["Web Developer", "Playwright Automation", "Learning Web Security"],
         "role_prefix": "Focused on",
@@ -221,7 +218,6 @@ TEXT = {
         "copy_email": "Copy email",
         "copied": "Copied",
         "footer_left": "© {year} Ban Huu Su",
-        "footer_right": "Static HTML/CSS site hosted on GitHub Pages",
         "top": "Back to top",
     },
 }
@@ -259,13 +255,13 @@ def project_html(p, base, idx):
         )
 
     browser_frame = (
-        f'<div class="project-media" data-tilt>'
+        f'<div class="project-media">'
         f'<div class="browser-frame">'
         f'<div class="browser-bar">'
         f'<span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
         f'<span class="browser-url">{e(p["url_display"])}</span>'
         f'</div>'
-        f'<div class="gallery-stage" data-gallery>{"".join(imgs)}</div>'
+        f'<div class="gallery-stage" data-gallery title="{e(p["name"])}">{"".join(imgs)}</div>'
         f'</div>'
         f'<div class="gallery-tabs" role="group" aria-label="{e(p["name"])} screenshots">{"".join(tabs)}</div>'
         f'</div>'
@@ -381,7 +377,7 @@ def page(t):
 
 <header class="nav" id="site-header">
   <div class="container">
-    <a class="brand" href="{t["path"]}"><span class="logo">HS</span><span>Bàn Hữu Sự</span></a>
+    <a class="brand" href="{t["path"]}"><img class="logo-img" src="{base}favicon.svg" alt="" width="30" height="30"><span>Bàn Hữu Sự</span></a>
     <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="{e(t["menu_label"])}">
       <span class="icon-open">{ICON["menu"]}</span>
       <span class="icon-close">{ICON["close"]}</span>
@@ -399,10 +395,9 @@ def page(t):
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="badge hero-anim" style="--d:0ms"><span class="dot"></span>{e(t["badge"])}</span>
         <h1 class="hero-title">
-          <span class="line-mask"><span class="line-inner" style="--d:80ms">{e(t["h1_a"])}</span></span>
-          <span class="line-mask"><span class="line-inner grad" style="--d:180ms">{e(t["h1_b"])}</span></span>
+          <span class="line-mask"><span class="line-inner" style="--d:40ms">{e(t["h1_a"])}</span></span>
+          <span class="line-mask"><span class="line-inner grad" style="--d:140ms">{e(t["h1_b"])}</span></span>
         </h1>
         <p class="hero-role hero-anim" style="--d:260ms">
           <span class="role-prefix">{e(t["role_prefix"])}</span>
@@ -524,11 +519,17 @@ def page(t):
 <footer>
   <div class="container">
     <span>{t["footer_left"].replace("{year}", '<span id="year">2026</span>')}</span>
-    <span>{e(t["footer_right"])}</span>
   </div>
 </footer>
 
 <button class="top" type="button" aria-label="{e(t["top"])}" title="{e(t["top"])}">{ICON["arrow"]}</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close">{ICON["close"]}</button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" src="" alt="">
+    <figcaption class="lightbox-cap"></figcaption>
+  </figure>
+</div>
 </body>
 </html>
 '''
