@@ -1,4 +1,4 @@
-"""Generate index.html (vi) and en/index.html from one template.
+"""Generate index.html (vi) and en/index.html from one scrapbook template.
 
 Edit the TEXT dictionary, then run:  python3 build.py
 """
@@ -12,11 +12,23 @@ GITHUB = "https://github.com/dargits"
 
 ICON = {
     "github": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
-    "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7l-8 5z"/></svg>',
-    "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z"/></svg>',
-    "down": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v11.2l4.6-4.6L19 12l-7 7-7-7 1.4-1.4 4.6 4.6z"/></svg>',
-    "menu": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zm1.6-.2L12 11.2 18.4 7H5.6z"/></svg>',
+    "copy": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6a2 2 0 0 1 2 2v6h2V5H9v2zM5 9v10h10V9H5z"/></svg>',
+    "arrow_ne": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "arrow_up": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "menu": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    "close": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
+    "server": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r=".8" fill="currentColor"/><circle cx="7" cy="17" r=".8" fill="currentColor"/></svg>',
+    "bot": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9 16h6"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/></svg>',
+    "cloud": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 4.5 4.5 0 0 0 7 18z"/></svg>',
+    "wrench": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-3-3 2.2-2.2z"/></svg>',
 }
+
+SKILL_ICONS = ["code", "server", "bot", "shield", "cloud", "wrench"]
+NOTE_COLORS = ["note-cream", "note-yellow", "note-blue", "note-pink", "note-cream", "note-yellow"]
+NOTE_ANGLES = ["-2deg", "1.6deg", "-1.4deg", "2.1deg", "-1.8deg", "1.3deg"]
 
 TEXT = {
     "vi": {
@@ -24,20 +36,57 @@ TEXT = {
         "title": "Bàn Hữu Sự — Web Developer | Portfolio",
         "desc": "Portfolio của Bàn Hữu Sự, sinh viên năm cuối CNTT tại ICTU (Thái Nguyên): dự án web, tự động hóa trình duyệt với Playwright và tìm hiểu bảo mật web.",
         "skip": "Bỏ qua tới nội dung",
-        "nav": [("#du-an", "Dự án"), ("#ai", "Cách làm việc"), ("#ky-nang", "Kỹ năng"), ("#hanh-trinh", "Hành trình"), ("#lien-he", "Liên hệ")],
+        "nav": [("#gioi-thieu", "Giới thiệu"), ("#du-an", "Dự án"), ("#ky-nang", "Kỹ năng"), ("#quy-trinh", "Quy trình"), ("#hanh-trinh", "Hành trình")],
+        "nav_cta_href": "#lien-he",
+        "nav_cta": "Liên hệ ngay",
         "menu_label": "Mở menu",
-        "badge": "Đang tìm cơ hội thực tập",
-        "h1_a": "Xin chào, mình là", "h1_b": "Bàn Hữu Sự",
+        "hero_aria": "Portfolio của Bàn Hữu Sự",
+        "hero_roles": ["Web Developer", "Automation"],
+        "hero_scroll": "Cuộn xuống để khám phá",
+        "hero_badge": "ĐANG TÌM THỰC TẬP • 2026 • ",
+        "notes": {
+            "id": "Hữu Sự · Thái Nguyên · ICTU '27",
+            "todo_title": "To-do hôm nay",
+            "todo_done": ["deploy WebSec lên EC2", "bật sandbox Chromium"],
+            "todo_now": "tìm chỗ thực tập (đang làm)",
+            "quote": "“Đọc log trước, đoán sau.”",
+            "status": "Đang tìm thực tập · Web Dev / Automation",
+        },
+        "marquee_dark": ["REACT", "NODE.JS", "TYPESCRIPT", "PLAYWRIGHT", "SPRING BOOT", "DOCKER", "AWS"],
+        "marquee_yellow": ["đọc log là chính", "test trước khi merge", "deploy xong mới ngủ", "cà phê là nhiên liệu"],
+        "about_eyebrow": "Giới thiệu",
+        "about_h2_pre": "Xin chào, mình là ",
+        "about_h2_hl": "Bàn Hữu Sự",
+        "about_h2_post": ".",
+        "polaroid_cap": "Hữu Sự, 2026",
         "lead": "Sinh viên năm cuối ngành Công nghệ thông tin tại ICTU. Mình thích làm web, tự động hóa trình duyệt và đang tìm hiểu bảo mật web. Các dự án bên dưới mình làm cùng AI coding agent, còn phần yêu cầu, review, kiểm thử, triển khai và sửa lỗi là việc của mình.",
-        "cta_projects": "Xem dự án", "cta_mail": "Gửi email",
-        "where": "Thái Nguyên, Việt Nam",
-        "facts": [("3.66/4.0", "GPA tại ICTU"), ("Giải Ba", "ICTU Online Judge 2024"), ("2 sản phẩm", "đang chạy thật trên AWS"), ("6/2026", "bắt đầu thực tập tại CodeGym")],
-        "proj_eyebrow": "Dự án", "proj_h2": "Những gì mình đã làm",
-        "proj_sub": "Cả ba dự án đều có mã nguồn công khai trên GitHub. Hai sản phẩm đầu đang chạy thật trên AWS EC2.",
+        "about_tags": ["Web Dev", "Automation", "Web Security"],
+        "tools_label": "Công cụ chính:",
+        "tools_list": "TypeScript, Java, Spring Boot, React, Playwright, Docker, AWS EC2",
+        "facts": [
+            {"val": "3.66/4.0", "num": 3.66, "dec": 2, "suffix": "/4.0", "label": "GPA tại ICTU"},
+            {"val": "Giải Ba", "label": "ICTU Online Judge 2024"},
+            {"val": "2 sản phẩm", "num": 2, "dec": 0, "suffix": " sản phẩm", "label": "đang chạy thật trên AWS"},
+            {"val": "6/2026", "label": "bắt đầu thực tập tại CodeGym"},
+        ],
+        "proj_eyebrow": "Dự án",
+        "proj_h2": "Những gì mình đã làm",
+        "proj_sub": "Cả hai dự án đều có mã nguồn công khai trên GitHub và đang chạy thật trên AWS EC2.",
+        "proj_hint": "bấm vào thẻ để xem chi tiết & bộ ảnh",
+        "proj_open": "Xem chi tiết",
+        "modal_close": "Đóng",
         "projects": [
             {
+                "id": "websec",
                 "name": "WebSec Check", "meta": "Dự án cá nhân · 12/2026",
-                "img": "websec-home.webp", "alt": "Trang chủ WebSec Check",
+                "summary": "Công cụ chấm điểm cấu hình bảo mật web A–F bằng Playwright & kiểm tra dấu vân tay trình duyệt.",
+                "cover": "websec-home.webp", "cover_alt": "Trang chủ WebSec Check",
+                "shots": [
+                    {"img": "websec-home.webp", "alt": "Trang chủ WebSec Check (Tiếng Việt)", "label": "Trang chủ (VI)", "w": 1200, "h": 743},
+                    {"img": "websec-home-en.webp", "alt": "Trang chủ WebSec Check (Tiếng Anh)", "label": "Trang chủ (EN)", "w": 1200, "h": 743},
+                    {"img": "websec-result.webp", "alt": "Kết quả chấm điểm cấu hình bảo mật A–F trên WebSec Check", "label": "Kết quả quét", "w": 1200, "h": 743},
+                    {"img": "websec-fingerprint.webp", "alt": "Trang kiểm tra dấu vân tay trình duyệt và rò rỉ WebRTC", "label": "Vân tay & WebRTC", "w": 1200, "h": 743},
+                ],
                 "points": [
                     "Công cụ dùng Playwright mở website bằng Chromium thật và chấm điểm cấu hình bảo mật A–F: HTTPS, security header, cookie, mixed content, kèm cấu hình gợi ý để sửa.",
                     "Trang kiểm tra rò rỉ IP qua WebRTC, múi giờ và báo cáo dấu vân tay trình duyệt, chạy hoàn toàn phía trình duyệt người dùng.",
@@ -45,54 +94,67 @@ TEXT = {
                     "Tự deploy lên AWS EC2 qua GitHub Actions và OIDC, tự debug các lỗi khi triển khai.",
                 ],
                 "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2", "GitHub Actions"],
-                "links": [("Xem trực tiếp", "https://websec.shyit.id.vn/vi"), ("Mã nguồn", "https://github.com/dargits/websec-check")],
+                "links": [("Xem trực tiếp", "https://websec.shyit.id.vn/vi", True), ("Mã nguồn", "https://github.com/dargits/websec-check", False)],
             },
             {
+                "id": "stayaway",
                 "name": "StayAway (Roomi)", "meta": "Dự án nhóm · Thực tập tại CodeGym · 2026",
-                "img": None, "placeholder": "PMS", "placeholder_text": "Hệ thống quản lý cơ sở lưu trú",
+                "summary": "Hệ thống quản lý khách sạn & homestay: đặt phòng, sơ đồ tầng, phân quyền 5 vai trò và CI/CD trên AWS.",
+                "cover": "roomi-home.webp", "cover_alt": "Trang chủ đặt phòng StayAway",
+                "shots": [
+                    {"img": "roomi-home.webp", "alt": "Trang chủ đặt phòng StayAway", "label": "Trang đặt phòng", "w": 1200, "h": 750},
+                    {"img": "roomi-room-map.webp", "alt": "Sơ đồ phòng theo tầng trong trang quản trị StayAway", "label": "Sơ đồ phòng", "w": 1200, "h": 750},
+                ],
                 "points": [
                     "Tham gia xây dựng hệ thống quản lý khách sạn, homestay: đặt phòng và kiểm tra trùng lịch, check-in/out, hóa đơn, housekeeping, báo cáo doanh thu.",
                     "Phân quyền 5 vai trò kiểm tra phía server, che CCCD/SĐT theo quyền, xác thực bằng session token lưu phía server.",
                     "Tự cấu hình Docker, CI/CD GitHub Actions và triển khai lên AWS EC2 với HTTPS.",
                 ],
                 "tags": ["Java 17", "Spring Boot", "MySQL", "React", "TypeScript", "Docker", "AWS EC2"],
-                "links": [("Xem trực tiếp", "https://stay.shyit.id.vn"), ("Mã nguồn", "https://github.com/dargits/roomi")],
-            },
-            {
-                "name": "Nexturl", "meta": "Dự án cá nhân · 5/2026 – 7/2026",
-                "img": None, "placeholder": "/x7Kp2a", "placeholder_text": "Rút gọn và quản lý URL",
-                "points": [
-                    "REST API tạo link rút gọn, chuyển hướng và quản lý link theo người dùng; token lưu trên Redis.",
-                    "Thống kê lượt click theo IP và quốc gia, đồng bộ số liệu từ Redis sang MySQL mỗi 5 phút.",
-                ],
-                "tags": ["Java 17", "Spring Boot", "Redis", "MySQL", "Docker"],
-                "links": [("Xem trực tiếp", "https://nexturrl.vercel.app/"), ("Mã nguồn", "https://github.com/dargits/nexturl")],
+                "links": [("Xem trực tiếp", "https://stay.shyit.id.vn", True), ("Mã nguồn", "https://github.com/dargits/roomi", False)],
             },
         ],
-        "ai_eyebrow": "Cách làm việc", "ai_h2": "Làm cùng AI, nhưng tự chịu trách nhiệm",
-        "ai_sub": "Mình dùng AI coding agent (Antigravity, Claude) để viết phần lớn code. Điều mình học được nhiều nhất là cách đặt yêu cầu rõ ràng, đọc hiểu và kiểm tra lại những gì AI viết.",
-        "ai_left_h": "Phần mình làm",
-        "ai_left": ["Viết yêu cầu chi tiết, chia việc thành từng mốc", "Review code, đặc biệt các phần liên quan bảo mật", "Chạy test, kiểm tra trên server thật trước khi merge", "Tự triển khai, đọc log và sửa lỗi khi sản phẩm chạy"],
-        "ai_right_h": "Vài lỗi mình đã tự xử lý",
-        "ai_right": ["GitHub OIDC bị từ chối vì định dạng sub mới có ID", "Chromium không chạy với sandbox do AppArmor trên Ubuntu 26.04", "Server hết dung lượng ổ đĩa khi pull Docker image", "App nhận sai IP người dùng vì cấu hình proxy trong Docker"],
-        "skills_eyebrow": "Kỹ năng", "skills_h2": "Công nghệ mình đã dùng",
+        "skills_eyebrow": "Kỹ năng",
+        "skills_h2": "Công nghệ mình đã dùng",
         "skills": [
             ("Frontend", "cơ bản", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"]),
             ("Backend", "", ["Java", "Spring Boot", "PHP", "Node.js/Express (cơ bản)", "REST API"]),
             ("Tự động hóa & kiểm thử", "", ["Playwright", "JUnit 5", "Mockito", "Vitest"]),
             ("Bảo mật web", "đang tìm hiểu", ["OWASP Top 10", "SSRF", "XSS", "Security headers", "RBAC"]),
             ("Hạ tầng", "", ["Linux", "Docker", "Nginx", "GitHub Actions", "AWS EC2"]),
-            ("Dữ liệu & công cụ", "", ["MySQL", "Redis", "Git", "Postman", "Jira"]),
+            ("Dữ liệu & công cụ", "", ["MySQL", "Git", "Postman", "Jira"]),
         ],
-        "journey_eyebrow": "Hành trình", "journey_h2": "Học tập và kinh nghiệm",
+        "ai_eyebrow": "Quy trình làm việc",
+        "ai_h2": "Làm cùng AI, nhưng tự chịu trách nhiệm",
+        "ai_sub": "Mình dùng AI coding agent (Antigravity, Claude) để viết phần lớn code. Điều mình học được nhiều nhất là cách đặt yêu cầu rõ ràng, đọc hiểu và kiểm tra lại những gì AI viết.",
+        "ai_steps": [
+            ("01", "Viết yêu cầu", "chia nhỏ thành mốc", "Viết yêu cầu chi tiết, chia việc thành từng mốc rõ ràng trước khi để AI sinh code."),
+            ("02", "Review code", "soi kỹ phần bảo mật", "Đọc hiểu từng thay đổi, đặc biệt các phần liên quan xác thực, phân quyền và bảo mật."),
+            ("03", "Kiểm thử thật", "test trước khi merge", "Chạy test tự động và tự kiểm tra trực tiếp trên môi trường thật trước khi gộp nhánh."),
+            ("04", "Deploy & sửa lỗi", "đọc log là chính", "Tự triển khai lên AWS EC2, đọc log và xử lý các sự cố phát sinh khi chạy thực tế."),
+        ],
+        "log_title": "Vài lỗi mình đã tự xử lý",
+        "log_cmd": "cat ~/debug-notes.log",
+        "log_status": "ĐÃ SỬA",
+        "ai_right": [
+            ("oidc", "GitHub OIDC bị từ chối vì định dạng sub mới có ID"),
+            ("sandbox", "Chromium không chạy với sandbox do AppArmor trên Ubuntu 26.04"),
+            ("disk", "Server hết dung lượng ổ đĩa khi pull Docker image"),
+            ("proxy", "App nhận sai IP người dùng vì cấu hình proxy trong Docker"),
+        ],
+        "journey_eyebrow": "Hành trình",
+        "journey_h2": "Học tập và kinh nghiệm",
         "journey": [
             ("6/2026 – nay", "Thực tập sinh Web Backend · CodeGym", "Phát triển dự án StayAway theo nhóm, làm việc với Git flow, Jira và pull request."),
             ("2023 – 2027", "Đại học Công nghệ Thông tin và Truyền thông (ICTU)", "Ngành Công nghệ thông tin, GPA 3.66/4.0. Giải Ba ICTU Online Judge 2024."),
         ],
-        "contact_h2": "Cùng làm việc nhé?",
+        "contact_eyebrow": "Liên hệ",
+        "contact_h2": "Cùng làm việc nhé",
         "contact_p": "Mình đang tìm cơ hội thực tập Web Developer / Automation tại Thái Nguyên. Rất vui được nhận email của bạn.",
-        "footer_left": "© {year} Bàn Hữu Sự",
-        "footer_right": "Trang tĩnh HTML/CSS, lưu trên GitHub Pages",
+        "copy_email": "Copy email",
+        "copied": "Đã copy!",
+        "footer_word": "HỮU SỰ",
+        "footer_copy": "© {year} Bàn Hữu Sự",
         "top": "Lên đầu trang",
     },
     "en": {
@@ -100,20 +162,57 @@ TEXT = {
         "title": "Ban Huu Su — Web Developer | Portfolio",
         "desc": "Portfolio of Ban Huu Su, a final-year IT student at ICTU (Thai Nguyen, Vietnam): web projects, browser automation with Playwright and learning web security.",
         "skip": "Skip to content",
-        "nav": [("#projects", "Projects"), ("#ai", "How I work"), ("#skills", "Skills"), ("#journey", "Journey"), ("#contact", "Contact")],
+        "nav": [("#about", "About"), ("#projects", "Projects"), ("#skills", "Skills"), ("#process", "Process"), ("#journey", "Journey")],
+        "nav_cta_href": "#contact",
+        "nav_cta": "Get in touch",
         "menu_label": "Open menu",
-        "badge": "Looking for an internship",
-        "h1_a": "Hi, I'm", "h1_b": "Ban Huu Su",
+        "hero_aria": "Portfolio of Ban Huu Su",
+        "hero_roles": ["Web Developer", "Automation"],
+        "hero_scroll": "Scroll to explore",
+        "hero_badge": "OPEN TO INTERNSHIP • 2026 • ",
+        "notes": {
+            "id": "Huu Su · Thai Nguyen · ICTU '27",
+            "todo_title": "Today's to-do",
+            "todo_done": ["deploy WebSec to EC2", "enable Chromium sandbox"],
+            "todo_now": "find an internship (in progress)",
+            "quote": "“Read the logs first, guess later.”",
+            "status": "Open to internship · Web Dev / Automation",
+        },
+        "marquee_dark": ["REACT", "NODE.JS", "TYPESCRIPT", "PLAYWRIGHT", "SPRING BOOT", "DOCKER", "AWS"],
+        "marquee_yellow": ["read the logs first", "test before merging", "deploy before sleep", "fueled by coffee"],
+        "about_eyebrow": "About",
+        "about_h2_pre": "Hi, I'm ",
+        "about_h2_hl": "Ban Huu Su",
+        "about_h2_post": ".",
+        "polaroid_cap": "Huu Su, 2026",
         "lead": "Final-year Information Technology student at ICTU, Vietnam. I enjoy building web apps and browser automation, and I'm learning web security. I build my projects together with AI coding agents; writing the requirements, reviewing, testing, deploying and fixing issues is my job.",
-        "cta_projects": "See projects", "cta_mail": "Email me",
-        "where": "Thai Nguyen, Vietnam",
-        "facts": [("3.66/4.0", "GPA at ICTU"), ("3rd prize", "ICTU Online Judge 2024"), ("2 products", "running live on AWS"), ("06/2026", "started internship at CodeGym")],
-        "proj_eyebrow": "Projects", "proj_h2": "Things I've built",
-        "proj_sub": "All three projects are open source on GitHub. The first two are running live on AWS EC2.",
+        "about_tags": ["Web Dev", "Automation", "Web Security"],
+        "tools_label": "Core stack:",
+        "tools_list": "TypeScript, Java, Spring Boot, React, Playwright, Docker, AWS EC2",
+        "facts": [
+            {"val": "3.66/4.0", "num": 3.66, "dec": 2, "suffix": "/4.0", "label": "GPA at ICTU"},
+            {"val": "3rd prize", "label": "ICTU Online Judge 2024"},
+            {"val": "2 products", "num": 2, "dec": 0, "suffix": " products", "label": "running live on AWS"},
+            {"val": "06/2026", "label": "started internship at CodeGym"},
+        ],
+        "proj_eyebrow": "Projects",
+        "proj_h2": "Things I've built",
+        "proj_sub": "Both projects are open source on GitHub and running live on AWS EC2.",
+        "proj_hint": "click a card to inspect details & screenshots",
+        "proj_open": "View case study",
+        "modal_close": "Close",
         "projects": [
             {
+                "id": "websec",
                 "name": "WebSec Check", "meta": "Personal project · Dec 2026",
-                "img": "websec-home-en.webp", "alt": "WebSec Check home page",
+                "summary": "Playwright-powered A–F web security scanner plus client-side browser fingerprint & WebRTC leak checker.",
+                "cover": "websec-home-en.webp", "cover_alt": "WebSec Check home page",
+                "shots": [
+                    {"img": "websec-home-en.webp", "alt": "WebSec Check home page (English)", "label": "Home (EN)", "w": 1200, "h": 743},
+                    {"img": "websec-home.webp", "alt": "WebSec Check home page (Vietnamese)", "label": "Home (VI)", "w": 1200, "h": 743},
+                    {"img": "websec-result.webp", "alt": "WebSec Check A–F security configuration scan result", "label": "Scan Result", "w": 1200, "h": 743},
+                    {"img": "websec-fingerprint.webp", "alt": "Browser fingerprint and WebRTC IP leak report", "label": "Fingerprint & WebRTC", "w": 1200, "h": 743},
+                ],
                 "points": [
                     "A tool that opens a website in real Chromium with Playwright and grades its security configuration A–F: HTTPS, security headers, cookies, mixed content, with suggested fixes.",
                     "Pages that check WebRTC IP leaks, timezone consistency and browser fingerprinting, running entirely in the visitor's browser.",
@@ -121,54 +220,67 @@ TEXT = {
                     "Deployed to AWS EC2 with GitHub Actions and OIDC, and debugged the deployment issues myself.",
                 ],
                 "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2", "GitHub Actions"],
-                "links": [("Live demo", "https://websec.shyit.id.vn/en"), ("Source code", "https://github.com/dargits/websec-check")],
+                "links": [("Live demo", "https://websec.shyit.id.vn/en", True), ("Source code", "https://github.com/dargits/websec-check", False)],
             },
             {
+                "id": "stayaway",
                 "name": "StayAway (Roomi)", "meta": "Team project · Internship at CodeGym · 2026",
-                "img": None, "placeholder": "PMS", "placeholder_text": "Property management system",
+                "summary": "Hotel & homestay management platform: bookings, floor room map, 5-role RBAC and AWS EC2 CI/CD.",
+                "cover": "roomi-home.webp", "cover_alt": "StayAway booking home page",
+                "shots": [
+                    {"img": "roomi-home.webp", "alt": "StayAway booking home page", "label": "Booking Home", "w": 1200, "h": 750},
+                    {"img": "roomi-room-map.webp", "alt": "StayAway admin room map by floor", "label": "Admin Room Map", "w": 1200, "h": 750},
+                ],
                 "points": [
                     "Helped build a management system for hotels and homestays: bookings with overlap checks, check-in/out, invoices, housekeeping, revenue reports.",
                     "Five roles checked on the server, masking of ID card and phone numbers by role, server-side session tokens.",
                     "Set up Docker, GitHub Actions CI/CD and deployment to AWS EC2 with HTTPS.",
                 ],
                 "tags": ["Java 17", "Spring Boot", "MySQL", "React", "TypeScript", "Docker", "AWS EC2"],
-                "links": [("Live demo", "https://stay.shyit.id.vn"), ("Source code", "https://github.com/dargits/roomi")],
-            },
-            {
-                "name": "Nexturl", "meta": "Personal project · May – Jul 2026",
-                "img": None, "placeholder": "/x7Kp2a", "placeholder_text": "URL shortener and manager",
-                "points": [
-                    "REST API to create short links, redirect and manage links per user; tokens stored in Redis.",
-                    "Click statistics by IP and country, synced from Redis to MySQL every 5 minutes.",
-                ],
-                "tags": ["Java 17", "Spring Boot", "Redis", "MySQL", "Docker"],
-                "links": [("Live demo", "https://nexturrl.vercel.app/"), ("Source code", "https://github.com/dargits/nexturl")],
+                "links": [("Live demo", "https://stay.shyit.id.vn", True), ("Source code", "https://github.com/dargits/roomi", False)],
             },
         ],
-        "ai_eyebrow": "How I work", "ai_h2": "Working with AI, owning the result",
-        "ai_sub": "I use AI coding agents (Antigravity, Claude) to write most of the code. What I learned most is how to give clear requirements and how to read and verify what the AI writes.",
-        "ai_left_h": "My part",
-        "ai_left": ["Write detailed requirements and split work into milestones", "Review code, especially security-related parts", "Run tests and check on the real server before merging", "Deploy, read logs and fix issues in production"],
-        "ai_right_h": "Some issues I fixed myself",
-        "ai_right": ["GitHub OIDC rejected because of the new ID-based sub claim", "Chromium failing to start with its sandbox under AppArmor on Ubuntu 26.04", "Server running out of disk while pulling Docker images", "Wrong client IP because of the proxy setup inside Docker"],
-        "skills_eyebrow": "Skills", "skills_h2": "Technologies I've used",
+        "skills_eyebrow": "Skills",
+        "skills_h2": "Technologies I've used",
         "skills": [
             ("Frontend", "basic", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"]),
             ("Backend", "", ["Java", "Spring Boot", "PHP", "Node.js/Express (basic)", "REST API"]),
             ("Automation & testing", "", ["Playwright", "JUnit 5", "Mockito", "Vitest"]),
             ("Web security", "learning", ["OWASP Top 10", "SSRF", "XSS", "Security headers", "RBAC"]),
             ("Infrastructure", "", ["Linux", "Docker", "Nginx", "GitHub Actions", "AWS EC2"]),
-            ("Data & tools", "", ["MySQL", "Redis", "Git", "Postman", "Jira"]),
+            ("Data & tools", "", ["MySQL", "Git", "Postman", "Jira"]),
         ],
-        "journey_eyebrow": "Journey", "journey_h2": "Education and experience",
+        "ai_eyebrow": "Process",
+        "ai_h2": "Working with AI, owning the result",
+        "ai_sub": "I use AI coding agents (Antigravity, Claude) to write most of the code. What I learned most is how to give clear requirements and how to read and verify what the AI writes.",
+        "ai_steps": [
+            ("01", "Write specs", "split into milestones", "Write detailed requirements and break work into clear milestones before generating code."),
+            ("02", "Review code", "check security closely", "Read and verify generated code, especially auth, permissions and security logic."),
+            ("03", "Real testing", "verify before merge", "Run automated tests and verify behavior on the real server before merging."),
+            ("04", "Deploy & fix", "read the logs first", "Deploy to AWS EC2, read production logs and fix issues when things break."),
+        ],
+        "log_title": "Issues I debugged myself",
+        "log_cmd": "cat ~/debug-notes.log",
+        "log_status": "FIXED",
+        "ai_right": [
+            ("oidc", "GitHub OIDC rejected because of the new ID-based sub claim"),
+            ("sandbox", "Chromium failing to start with its sandbox under AppArmor on Ubuntu 26.04"),
+            ("disk", "Server running out of disk while pulling Docker images"),
+            ("proxy", "Wrong client IP because of the proxy setup inside Docker"),
+        ],
+        "journey_eyebrow": "Journey",
+        "journey_h2": "Education and experience",
         "journey": [
             ("Jun 2026 – now", "Web Backend Intern · CodeGym", "Building the StayAway project in a team with Git flow, Jira and pull requests."),
             ("2023 – 2027", "University of Information and Communication Technology (ICTU)", "Information Technology, GPA 3.66/4.0. Third prize, ICTU Online Judge 2024."),
         ],
-        "contact_h2": "Let's work together?",
+        "contact_eyebrow": "Contact",
+        "contact_h2": "Let's work together",
         "contact_p": "I'm looking for a Web Developer / Automation internship in Thai Nguyen. I'd be happy to hear from you.",
-        "footer_left": "© {year} Ban Huu Su",
-        "footer_right": "Static HTML/CSS site hosted on GitHub Pages",
+        "copy_email": "Copy email",
+        "copied": "Copied!",
+        "footer_word": "HUU SU",
+        "footer_copy": "© {year} Ban Huu Su",
         "top": "Back to top",
     },
 }
@@ -176,29 +288,175 @@ TEXT = {
 e = html.escape
 
 
-def project_html(p, base):
-    if p.get("img"):
-        shot = f'<div class="shot"><img src="{base}assets/img/{p["img"]}" alt="{e(p["alt"])}" width="1200" height="744" loading="lazy" decoding="async"></div>'
-    else:
-        shot = f'<div class="shot empty"><span class="big">{e(p["placeholder"])}</span><span>{e(p["placeholder_text"])}</span></div>'
+def split_letters(word, start_delay=0, stamp_o=False):
+    out = []
+    for i, ch in enumerate(word):
+        d = start_delay + i * 55
+        if ch == "O" and stamp_o:
+            out.append(
+                f'<span class="hero-o" style="--d:{d}ms" aria-hidden="true">'
+                f'<span class="hero-o-ring"></span>'
+                f'<span class="hero-o-code">&lt;/&gt;</span>'
+                f'</span>'
+            )
+        else:
+            out.append(f'<span class="hero-char" style="--d:{d}ms" aria-hidden="true">{e(ch)}</span>')
+    return "".join(out)
+
+
+def project_card_and_modal(p, t, base, idx):
+    angle = "-1.6deg" if idx == 0 else "1.8deg"
+    fastener = '<span class="pin pin-red" aria-hidden="true"></span>' if idx == 0 else '<span class="tape tape-top" aria-hidden="true"></span>'
+    tags = "".join(f'<span class="chip">{e(tag)}</span>' for tag in p["tags"][:5])
+    all_tags = "".join(f'<span class="chip">{e(tag)}</span>' for tag in p["tags"])
     points = "".join(f"<li>{e(x)}</li>" for x in p["points"])
-    tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p["tags"])
-    links = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in p["links"])
-    return f'''<article class="card project reveal">{shot}<div class="body"><h3>{e(p["name"])}</h3><p class="meta">{e(p["meta"])}</p><ul>{points}</ul><div class="tags">{tags}</div><div class="links">{links}</div></div></article>'''
+    links = "".join(
+        f'<a class="btn {"btn-ink" if primary else "btn-paper"}" href="{e(u)}" target="_blank" rel="noopener">'
+        f'{ICON["arrow_ne"] if primary else ICON["github"]}<span>{e(l)}</span></a>'
+        for l, u, primary in p["links"]
+    )
+    imgs = []
+    tabs = []
+    for i, s in enumerate(p["shots"]):
+        active = " is-active" if i == 0 else ""
+        imgs.append(
+            f'<img class="modal-img{active}" data-slide="{i}" '
+            f'src="{base}assets/img/{s["img"]}" alt="{e(s["alt"])}" '
+            f'width="{s["w"]}" height="{s["h"]}" loading="lazy" decoding="async">'
+        )
+        tabs.append(
+            f'<button class="modal-tab{active}" type="button" data-slide="{i}" aria-pressed="{"true" if i == 0 else "false"}">'
+            f'{e(s["label"])}</button>'
+        )
+
+    card = (
+        f'<article class="polaroid project-polaroid reveal" style="--r:{angle}" data-delay="{idx * 100}">'
+        f'{fastener}'
+        f'<button class="polaroid-trigger" type="button" data-open-modal="modal-{p["id"]}" aria-haspopup="dialog" aria-controls="modal-{p["id"]}">'
+        f'<div class="polaroid-frame">'
+        f'<img src="{base}assets/img/{p["cover"]}" alt="{e(p["cover_alt"])}" width="1200" height="{743 if idx == 0 else 750}" loading="lazy" decoding="async">'
+        f'</div>'
+        f'<div class="polaroid-foot">'
+        f'<div>'
+        f'<p class="project-meta">{e(p["meta"])}</p>'
+        f'<h3 class="hand project-title">{e(p["name"])}</h3>'
+        f'<p class="project-summary">{e(p["summary"])}</p>'
+        f'</div>'
+        f'<span class="circle-arrow" aria-hidden="true">{ICON["arrow_ne"]}</span>'
+        f'</div>'
+        f'</button>'
+        f'<div class="polaroid-tags">{tags}</div>'
+        f'<details class="nojs-details">'
+        f'<summary>{e(t["proj_open"])}</summary>'
+        f'<ul class="case-points">{points}</ul>'
+        f'<div class="case-links">{links}</div>'
+        f'</details>'
+        f'</article>'
+    )
+
+    modal = (
+        f'<dialog class="case-modal" id="modal-{p["id"]}" aria-labelledby="modal-title-{p["id"]}">'
+        f'<div class="modal-card">'
+        f'<div class="modal-head">'
+        f'<div>'
+        f'<p class="project-meta">{e(p["meta"])}</p>'
+        f'<h3 class="hand modal-title" id="modal-title-{p["id"]}">{e(p["name"])}</h3>'
+        f'</div>'
+        f'<button class="modal-close" type="button" data-close-modal aria-label="{e(t["modal_close"])}">{ICON["close"]}</button>'
+        f'</div>'
+        f'<div class="modal-gallery" data-modal-gallery>'
+        f'<div class="modal-stage">{"".join(imgs)}</div>'
+        f'<div class="modal-tabs" role="group" aria-label="{e(p["name"])} screenshots">{"".join(tabs)}</div>'
+        f'</div>'
+        f'<ul class="case-points">{points}</ul>'
+        f'<div class="modal-tags">{all_tags}</div>'
+        f'<div class="case-links">{links}</div>'
+        f'</div>'
+        f'</dialog>'
+    )
+    return card, modal
+
+
+def fact_html(f, i):
+    attrs = ""
+    if "num" in f:
+        attrs = f' data-count="{f["num"]}" data-dec="{f["dec"]}" data-suffix="{e(f["suffix"])}"'
+    return (
+        f'<div class="fact reveal" data-delay="{i * 80}">'
+        f'<div class="fact-num-wrap"><span class="fact-hl" aria-hidden="true"></span>'
+        f'<b class="fact-val"{attrs}>{e(f["val"])}</b></div>'
+        f'<span class="fact-label">{e(f["label"])}</span>'
+        f'</div>'
+    )
 
 
 def page(t):
     base = "/"
     ids = [a[1:] for a, _ in t["nav"]]
-    nav = "".join(f'<li><a href="{a}">{e(l)}</a></li>' for a, l in t["nav"])
-    facts = "".join(f'<div class="card fact reveal"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in t["facts"])
-    projects = "".join(project_html(p, base) for p in t["projects"])
-    ai_left = "".join(f"<li>{e(x)}</li>" for x in t["ai_left"])
-    ai_right = "".join(f"<li>{e(x)}</li>" for x in t["ai_right"])
-    skills = "".join(
-        f'<div class="card skill reveal"><h3>{e(n)}{f"<span class=lvl>({e(lv)})</span>" if lv else ""}</h3><div class="tags">{"".join(f"<span class=tag>{e(x)}</span>" for x in items)}</div></div>'
-        for n, lv, items in t["skills"])
-    journey = "".join(f'<div class="card tl reveal"><div class="when">{e(w)}</div><h3>{e(h)}</h3><p>{e(d)}</p></div>' for w, h, d in t["journey"])
+    contact_id = t["nav_cta_href"][1:]
+
+    nav_links = "".join(f'<li><a class="nav-link" href="{a}">{e(l)}</a></li>' for a, l in t["nav"])
+    footer_nav = "".join(f'<a href="{a}">{e(l)}</a>' for a, l in t["nav"]) + f'<a href="#{contact_id}">{e(t["contact_eyebrow"])}</a>'
+
+    # Marquee duplicated for seamless infinite CSS loop
+    m_dark_items = "".join(f'<span>{e(x)}</span><span class="m-star" aria-hidden="true">✦</span>' for x in t["marquee_dark"])
+    m_yellow_items = "".join(f'<span>“{e(x)}”</span><span class="m-star-ink" aria-hidden="true">✦</span>' for x in t["marquee_yellow"])
+
+    facts_html = "".join(fact_html(f, i) for i, f in enumerate(t["facts"]))
+
+    proj_cards = []
+    proj_modals = []
+    for idx, p in enumerate(t["projects"]):
+        c, m = project_card_and_modal(p, t, base, idx)
+        proj_cards.append(c)
+        proj_modals.append(m)
+
+    skills_html = "".join(
+        f'<article class="torn-note {NOTE_COLORS[i % len(NOTE_COLORS)]} reveal" style="--r:{NOTE_ANGLES[i % len(NOTE_ANGLES)]}" data-delay="{i * 65}">'
+        f'<span class="tape tape-corner" aria-hidden="true"></span>'
+        f'<div class="skill-top">'
+        f'<span class="skill-num">0{i + 1}</span>'
+        f'<span class="skill-ico" aria-hidden="true">{ICON[SKILL_ICONS[i % len(SKILL_ICONS)]]}</span>'
+        f'</div>'
+        f'<h3>{e(name)}{f" <span class=skill-lvl>({e(lvl)})</span>" if lvl else ""}</h3>'
+        f'<ul class="skill-list">{"".join(f"<li>{e(item)}</li>" for item in items)}</ul>'
+        f'</article>'
+        for i, (name, lvl, items) in enumerate(t["skills"])
+    )
+
+    steps_html = "".join(
+        f'<div class="proc-step reveal" data-delay="{i * 80}">'
+        f'<div class="proc-circle"><span class="proc-num">{e(num)}</span><span class="proc-dot" aria-hidden="true"></span></div>'
+        f'<h3>{e(title)}</h3>'
+        f'<p class="hand proc-sub">{e(sub)}</p>'
+        f'<p class="proc-desc">{e(desc)}</p>'
+        f'</div>'
+        for i, (num, title, sub, desc) in enumerate(t["ai_steps"])
+    )
+
+    log_lines = "".join(
+        f'<div class="log-line" data-log-line>'
+        f'<span class="log-tag">[{e(tag)}]</span> '
+        f'<span class="log-msg">{e(msg)}</span> '
+        f'<span class="log-ok">{e(t["log_status"])}</span>'
+        f'</div>'
+        for tag, msg in t["ai_right"]
+    )
+
+    journey_html = "".join(
+        f'<article class="tl-note reveal" style="--r:{"-1.2deg" if i % 2 == 0 else "1.3deg"}" data-delay="{i * 110}">'
+        f'<span class="pin {"pin-red" if i % 2 == 0 else "pin-blue"}" aria-hidden="true"></span>'
+        f'<div class="tl-when">{e(w)}</div>'
+        f'<h3>{e(h)}</h3>'
+        f'<p>{e(d)}</p>'
+        f'</article>'
+        for i, (w, h, d) in enumerate(t["journey"])
+    )
+
+    todo_done = "".join(f'<li class="is-done"><s>{e(item)}</s> <span class="check-red" aria-hidden="true">✓</span></li>' for item in t["notes"]["todo_done"])
+    about_tags = "".join(f'<span class="neo-tag">{e(tag)}</span>' for tag in t["about_tags"])
+    roles_json = e(json.dumps(t["hero_roles"], ensure_ascii=False))
+
     url = SITE + t["path"]
     other_lang = "en" if t["lang"] == "vi" else "vi"
     ld = {
@@ -210,8 +468,9 @@ def page(t):
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "ICTU"},
         "sameAs": [GITHUB],
     }
+
     return f'''<!DOCTYPE html>
-<html lang="{t["lang"]}" class="no-js">
+<html lang="{t["lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -221,7 +480,7 @@ def page(t):
 <link rel="alternate" hreflang="vi" href="{SITE}/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/">
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#E9E6E1">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["desc"])}">
@@ -230,106 +489,303 @@ def page(t):
 <meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{base}assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}assets/fonts/patrick-hand-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script src="{base}assets/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t["skip"])}</a>
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="{t["path"]}"><span class="logo">HS</span>Bàn Hữu Sự</a>
-    <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="{e(t["menu_label"])}">{ICON["menu"]}</button>
-    <ul class="menu" id="menu">{nav}<li><a class="lang" href="{t["other"]}" hreflang="{other_lang}" lang="{other_lang}">{t["other_label"]}</a></li></ul>
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- Inline SVG stamp filter (zero external request) -->
+<svg class="svg-defs" aria-hidden="true" width="0" height="0">
+  <defs>
+    <filter id="stamp-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="nav" id="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="{t["path"]}">
+      <span class="brand-hand hand">Hữu Sự</span>
+      <span class="brand-sub">PORTFOLIO</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="menu" id="menu">
+        {nav_links}
+        <li class="menu-mobile-actions">
+          <a class="lang-btn" href="{t["other"]}" hreflang="{other_lang}" lang="{other_lang}">{t["other_label"]}</a>
+          <a class="btn btn-ink btn-sm" href="#{contact_id}">{e(t["nav_cta"])}</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-btn" href="{t["other"]}" hreflang="{other_lang}" lang="{other_lang}">{t["other_label"]}</a>
+      <a class="btn btn-ink btn-sm" href="#{contact_id}">{e(t["nav_cta"])}</a>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="{e(t["menu_label"])}">
+        <span class="ico-open">{ICON["menu"]}</span>
+        <span class="ico-close">{ICON["close"]}</span>
+      </button>
+    </div>
   </div>
 </header>
+
 <main id="main">
-  <section class="hero">
+  <!-- ===== HERO ===== -->
+  <section class="hero" data-hero>
+    <div class="container hero-stage">
+      <!-- Red string connecting pinned notes (desktop) -->
+      <svg class="hero-strings" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="none">
+        <path class="draw-string" d="M165 92 C 330 22, 460 155, 620 78 C 780 12, 920 120, 1045 86" stroke="#D42A20" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="draw-string" d="M150 480 C 310 560, 480 440, 650 520 C 810 585, 930 470, 1060 495" stroke="#D42A20" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+      </svg>
+
+      <!-- Pinned Sticky Notes -->
+      <aside class="sticky-note note-yellow hero-note n-tl" style="--r:-3deg;--d:360ms" data-parallax="14">
+        <span class="pin pin-red" aria-hidden="true"></span>
+        <p class="hand">{e(t["notes"]["id"])}</p>
+      </aside>
+
+      <aside class="sticky-note note-cream hero-note n-tr" style="--r:2.6deg;--d:440ms" data-parallax="-16">
+        <span class="pin pin-blue" aria-hidden="true"></span>
+        <p class="note-head hand">{e(t["notes"]["todo_title"])}</p>
+        <ul class="todo-list">
+          {todo_done}
+          <li>{e(t["notes"]["todo_now"])}</li>
+        </ul>
+      </aside>
+
+      <aside class="sticky-note note-blue hero-note n-bl" style="--r:-2.2deg;--d:520ms" data-parallax="12">
+        <span class="pin pin-red" aria-hidden="true"></span>
+        <p class="hand note-quote">{e(t["notes"]["quote"])}</p>
+      </aside>
+
+      <aside class="sticky-note note-pink hero-note n-br" style="--r:2.8deg;--d:600ms" data-parallax="-12">
+        <span class="pin pin-blue" aria-hidden="true"></span>
+        <p class="hand">{e(t["notes"]["status"])}</p>
+      </aside>
+
+      <!-- Giant Stamp Title -->
+      <div class="hero-center" data-parallax="6">
+        <h1 class="hero-word" aria-label="{e(t["hero_aria"])}">
+          <span class="hero-line">{split_letters("PORT", 0, stamp_o=True)}</span>
+          <span class="hero-line">{split_letters("FOLIO", 220, stamp_o=False)}</span>
+        </h1>
+
+        <div class="hero-role-wrap">
+          <span class="hand hero-role" data-roles="{roles_json}">{e(t["hero_roles"][0])}</span>
+          <svg class="hand-underline" viewBox="0 0 240 16" fill="none" aria-hidden="true">
+            <path class="draw-stroke" d="M4 11 C 58 4, 152 14, 236 6" stroke="#D42A20" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <a class="scroll-pill" href="#{ids[0]}">
+          <span>{e(t["hero_scroll"])}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Rotating Circular Stamp Badge -->
+      <div class="stamp-badge" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="stamp-spin">
+          <defs>
+            <path id="badge-circle" d="M 70,70 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"/>
+          </defs>
+          <text font-size="8.6" font-weight="700" letter-spacing="1.4" fill="#161616">
+            <textPath href="#badge-circle" startOffset="0%">{e(t["hero_badge"])}{e(t["hero_badge"])}</textPath>
+          </text>
+        </svg>
+        <span class="stamp-center-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DUAL ANGLED MARQUEE ===== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-strip strip-dark">
+      <div class="marquee-track">
+        <div class="marquee-group">{m_dark_items}</div>
+        <div class="marquee-group">{m_dark_items}</div>
+      </div>
+    </div>
+    <div class="marquee-strip strip-yellow">
+      <div class="marquee-track is-reverse">
+        <div class="marquee-group hand">{m_yellow_items}</div>
+        <div class="marquee-group hand">{m_yellow_items}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT + FACTS ===== -->
+  <section id="{ids[0]}" class="section">
     <div class="container">
-      <div>
-        <span class="badge"><span class="dot"></span>{e(t["badge"])}</span>
-        <h1>{e(t["h1_a"])} <span class="grad">{e(t["h1_b"])}</span></h1>
-        <p class="lead">{e(t["lead"])}</p>
-        <div class="cta">
-          <a class="btn primary" href="#{ids[0]}">{ICON["down"]}{e(t["cta_projects"])}</a>
-          <a class="btn" href="{GITHUB}" target="_blank" rel="noopener">{ICON["github"]}GitHub</a>
-          <a class="btn" href="mailto:{EMAIL}">{ICON["mail"]}{e(t["cta_mail"])}</a>
+      <div class="about-grid">
+        <div class="about-photo-col reveal">
+          <figure class="polaroid avatar-polaroid" style="--r:-2.5deg">
+            <span class="tape tape-top" aria-hidden="true"></span>
+            <svg class="doodle-crown" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+              <path class="draw-on-scroll" d="M6 34 L12 10 L26 22 L34 6 L44 22 L54 12 L50 36 Z" stroke="#D42A20" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <div class="polaroid-frame avatar-frame">
+              <img src="{base}assets/img/avatar.webp" alt="Bàn Hữu Sự" width="320" height="320" fetchpriority="high">
+            </div>
+            <figcaption class="hand polaroid-cap">{e(t["polaroid_cap"])}</figcaption>
+          </figure>
+        </div>
+
+        <div class="about-copy reveal" data-delay="90">
+          <p class="eyebrow">{e(t["about_eyebrow"])}</p>
+          <h2 class="about-h2">
+            {e(t["about_h2_pre"])}<span class="hl-wrap"><span class="hl-bar" aria-hidden="true"></span><span class="hl-text">{e(t["about_h2_hl"])}</span></span>{e(t["about_h2_post"])}
+          </h2>
+          <p class="lead">{e(t["lead"])}</p>
+          <div class="about-tags-row">
+            <div class="about-tags">{about_tags}</div>
+            <svg class="doodle-arrow" viewBox="0 0 74 32" fill="none" aria-hidden="true">
+              <path class="draw-on-scroll" d="M4 22 C 22 26, 44 10, 66 14 M58 7 L68 14 L57 22" stroke="#D42A20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="tools-line"><strong>{e(t["tools_label"])}</strong> {e(t["tools_list"])}</p>
         </div>
       </div>
-      <div class="avatar-card">
-        <img src="{base}assets/img/avatar.webp" alt="{e(t["h1_b"])}" width="220" height="220">
-        <div class="name">{e(t["h1_b"])}</div>
-        <div class="where">Web Developer · {e(t["where"])}</div>
+
+      <div class="facts-grid">{facts_html}</div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS (POLAROIDS + DIALOG CASE STUDIES) ===== -->
+  <section id="{ids[1]}" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">{e(t["proj_eyebrow"])}</p>
+        <h2 class="u-red">
+          <span>{e(t["proj_h2"])}</span>
+          <svg class="title-underline" viewBox="0 0 260 14" fill="none" aria-hidden="true">
+            <path class="draw-on-scroll" d="M3 10 C 78 3, 182 12, 257 5" stroke="#D42A20" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </h2>
+        <p class="sub">{e(t["proj_sub"])}</p>
+        <p class="hand proj-hint">↘ {e(t["proj_hint"])}</p>
       </div>
+      <div class="projects-grid">{"".join(proj_cards)}</div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="container facts">{facts}</div>
-  </section>
-
-  <section id="{ids[0]}">
+  <!-- ===== SKILLS (TORN-EDGE PASTEL NOTES) ===== -->
+  <section id="{ids[2]}" class="section">
     <div class="container">
-      <p class="eyebrow">{e(t["proj_eyebrow"])}</p>
-      <h2>{e(t["proj_h2"])}</h2>
-      <p class="sub">{e(t["proj_sub"])}</p>
-      <div class="projects">{projects}</div>
-    </div>
-  </section>
-
-  <section id="{ids[1]}">
-    <div class="container">
-      <p class="eyebrow">{e(t["ai_eyebrow"])}</p>
-      <h2>{e(t["ai_h2"])}</h2>
-      <p class="sub">{e(t["ai_sub"])}</p>
-      <div class="ai">
-        <div class="card reveal"><h3>{e(t["ai_left_h"])}</h3><ul>{ai_left}</ul></div>
-        <div class="card reveal"><h3>{e(t["ai_right_h"])}</h3><ul>{ai_right}</ul></div>
+      <div class="section-head reveal">
+        <p class="eyebrow">{e(t["skills_eyebrow"])}</p>
+        <h2 class="u-red">
+          <span>{e(t["skills_h2"])}</span>
+          <svg class="title-underline" viewBox="0 0 260 14" fill="none" aria-hidden="true">
+            <path class="draw-on-scroll" d="M4 9 C 86 12, 174 3, 256 8" stroke="#D42A20" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </h2>
       </div>
+      <div class="skills-grid">{skills_html}</div>
     </div>
   </section>
 
-  <section id="{ids[2]}">
+  <!-- ===== PROCESS (4 STEPS + TAPED DEBUG LOG PAPER) ===== -->
+  <section id="{ids[3]}" class="section">
     <div class="container">
-      <p class="eyebrow">{e(t["skills_eyebrow"])}</p>
-      <h2>{e(t["skills_h2"])}</h2>
-      <div class="skills">{skills}</div>
-    </div>
-  </section>
+      <div class="section-head reveal">
+        <p class="eyebrow">{e(t["ai_eyebrow"])}</p>
+        <h2>{e(t["ai_h2"])}</h2>
+        <p class="sub">{e(t["ai_sub"])}</p>
+      </div>
 
-  <section id="{ids[3]}">
-    <div class="container">
-      <p class="eyebrow">{e(t["journey_eyebrow"])}</p>
-      <h2>{e(t["journey_h2"])}</h2>
-      <div class="timeline">{journey}</div>
-    </div>
-  </section>
+      <div class="process-grid">{steps_html}</div>
 
-  <section id="{ids[4]}">
-    <div class="container">
-      <div class="card contact reveal">
-        <h2>{e(t["contact_h2"])}</h2>
-        <p class="sub" style="margin-inline:auto">{e(t["contact_p"])}</p>
-        <div class="cta">
-          <a class="btn primary" href="mailto:{EMAIL}">{ICON["mail"]}{EMAIL}</a>
-          <a class="btn" href="{GITHUB}" target="_blank" rel="noopener">{ICON["github"]}github.com/dargits</a>
+      <div class="log-paper reveal" data-log-terminal style="--r:-0.6deg">
+        <span class="tape tape-tl" aria-hidden="true"></span>
+        <span class="tape tape-tr" aria-hidden="true"></span>
+        <div class="log-head">
+          <span class="log-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="log-title">{e(t["log_title"])}</span>
         </div>
+        <div class="log-body">
+          <div class="log-prompt"><span class="log-user">su@ec2</span>:<span class="log-dir">~</span>$ <span class="log-cmd" data-log-cmd>{e(t["log_cmd"])}</span></div>
+          <div class="log-output">{log_lines}</div>
+          <div class="log-cursor-row" aria-hidden="true"><span class="log-user">su@ec2</span>:<span class="log-dir">~</span>$ <span class="log-caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY (RED STRING TIMELINE) ===== -->
+  <section id="{ids[4]}" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">{e(t["journey_eyebrow"])}</p>
+        <h2>{e(t["journey_h2"])}</h2>
+      </div>
+      <div class="timeline" data-timeline>
+        <div class="timeline-string" aria-hidden="true"><span class="timeline-fill"></span></div>
+        {journey_html}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="{contact_id}" class="section contact-section">
+    <div class="container">
+      <div class="contact-box reveal" style="--r:-0.5deg">
+        <span class="tape tape-top" aria-hidden="true"></span>
+        <p class="eyebrow">{e(t["contact_eyebrow"])}</p>
+        <h2 class="contact-h2">{e(t["contact_h2"])}<span class="red-q">?</span></h2>
+        <p class="sub contact-sub">{e(t["contact_p"])}</p>
+        <div class="contact-actions">
+          <a class="btn btn-ink btn-lg" href="mailto:{EMAIL}">{ICON["mail"]}<span>{EMAIL}</span></a>
+          <button class="btn btn-yellow btn-lg copy-btn" type="button" data-copy="{EMAIL}" data-label="{e(t["copy_email"])}" data-copied="{e(t["copied"])}">
+            {ICON["copy"]}
+            <span class="copy-text">{e(t["copy_email"])}</span>
+          </button>
+          <a class="btn btn-paper btn-lg" href="{GITHUB}" target="_blank" rel="noopener">{ICON["github"]}<span>github.com/dargits</span></a>
+        </div>
+        <p class="hand copy-toast" id="copy-toast" aria-live="polite"></p>
       </div>
     </div>
   </section>
 </main>
-<footer>
-  <div class="container"><span>{t["footer_left"].replace("{year}", '<span id="year">2026</span>')}</span><span>{e(t["footer_right"])}</span></div>
+
+<!-- ===== FOOTER (BLACK TORN PAPER) ===== -->
+<footer class="site-footer">
+  <div class="footer-torn" aria-hidden="true"></div>
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <nav class="footer-nav" aria-label="Footer">{footer_nav}</nav>
+      <button class="btn btn-paper btn-sm back-top" type="button" aria-label="{e(t["top"])}">
+        {ICON["arrow_up"]}<span>{e(t["top"])}</span>
+      </button>
+    </div>
+    <svg class="footer-giant" viewBox="0 0 1000 170" aria-hidden="true">
+      <text x="500" y="142" text-anchor="middle" font-size="148" font-weight="800" fill="none" stroke="rgba(250,248,244,0.24)" stroke-width="2.5">{e(t["footer_word"])}</text>
+    </svg>
+    <div class="footer-bottom">
+      <span>{t["footer_copy"].replace("{year}", '<span id="year">2026</span>')}</span>
+      <span>shyit.id.vn</span>
+    </div>
+  </div>
 </footer>
-<button class="top" type="button" aria-label="{e(t["top"])}" title="{e(t["top"])}">{ICON["arrow"]}</button>
+
+{"".join(proj_modals)}
 </body>
 </html>
 '''
 
 
 root = Path(__file__).parent
-(root / "index.html").write_text(page(TEXT["vi"]), encoding="utf-8")
+(root / "index.html").write_text(page(TEXT["vi"]), encoding="utf-8", newline="\n")
 (root / "en").mkdir(exist_ok=True)
-(root / "en" / "index.html").write_text(page(TEXT["en"]), encoding="utf-8")
+(root / "en" / "index.html").write_text(page(TEXT["en"]), encoding="utf-8", newline="\n")
 print("built index.html and en/index.html")
