@@ -18,56 +18,55 @@ ICON = {
     "arrow_up": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     "close": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    "code": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
     "server": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r=".8" fill="currentColor"/><circle cx="7" cy="17" r=".8" fill="currentColor"/></svg>',
-    "bot": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9 16h6"/></svg>',
+    "db": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
     "shield": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z"/></svg>',
+    "check": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg>',
+    "code": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
     "cloud": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.7 4.5 4.5 0 0 0 7 18z"/></svg>',
-    "wrench": '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-3-3 2.2-2.2z"/></svg>',
 }
 
-SKILL_ICONS = ["code", "server", "bot", "shield", "cloud", "wrench"]
+SKILL_ICONS = ["server", "db", "shield", "check", "code", "cloud"]
 NOTE_COLORS = ["note-cream", "note-yellow", "note-blue", "note-pink", "note-cream", "note-yellow"]
 NOTE_ANGLES = ["-2deg", "1.6deg", "-1.4deg", "2.1deg", "-1.8deg", "1.3deg"]
 
 TEXT = {
     "vi": {
         "lang": "vi", "locale": "vi_VN", "path": "/", "other": "/en/", "other_label": "EN",
-        "title": "Bàn Hữu Sự — Web Developer | Portfolio",
-        "desc": "Portfolio của Bàn Hữu Sự, sinh viên năm cuối CNTT tại ICTU (Thái Nguyên): dự án web, tự động hóa trình duyệt với Playwright và tìm hiểu bảo mật web.",
+        "title": "Bàn Hữu Sự — Backend Developer (Java / Spring Boot) | Portfolio",
+        "desc": "Portfolio của Bàn Hữu Sự, sinh viên năm cuối CNTT tại ICTU, thực tập Web Backend tại CodeGym. Dự án Java Spring Boot, React, Docker và AWS.",
         "skip": "Bỏ qua tới nội dung",
         "nav": [("#gioi-thieu", "Giới thiệu"), ("#du-an", "Dự án"), ("#ky-nang", "Kỹ năng"), ("#quy-trinh", "Quy trình"), ("#hanh-trinh", "Hành trình")],
         "nav_cta_href": "#lien-he",
-        "nav_cta": "Liên hệ ngay",
+        "nav_cta": "Liên hệ",
         "menu_label": "Mở menu",
-        "hero_aria": "Portfolio của Bàn Hữu Sự",
-        "hero_roles": ["Web Developer", "Automation"],
+        "hero_aria": "Portfolio của Bàn Hữu Sự — Backend Developer",
+        "hero_roles": ["Backend Developer", "Java · Spring Boot", "Web Developer"],
         "hero_scroll": "Cuộn xuống để khám phá",
-        "hero_badge": "ĐANG TÌM THỰC TẬP • 2026 • ",
+        "hero_badge": "OPEN TO WORK • 2026 • ",
         "notes": {
             "id": "Hữu Sự · Thái Nguyên · ICTU '27",
             "todo_title": "To-do hôm nay",
-            "todo_done": ["deploy WebSec lên EC2", "bật sandbox Chromium"],
+            "todo_done": ["viết API đặt phòng", "deploy lên EC2"],
             "todo_now": "tìm chỗ thực tập (đang làm)",
             "quote": "“Đọc log trước, đoán sau.”",
-            "status": "Đang tìm thực tập · Web Dev / Automation",
+            "status": "Đang tìm thực tập · Backend / Web Dev",
         },
-        "marquee_dark": ["REACT", "NODE.JS", "TYPESCRIPT", "PLAYWRIGHT", "SPRING BOOT", "DOCKER", "AWS"],
-        "marquee_yellow": ["đọc log là chính", "test trước khi merge", "deploy xong mới ngủ", "cà phê là nhiên liệu"],
+        "marquee_dark": ["JAVA", "SPRING BOOT", "MYSQL", "REST API", "REACT", "DOCKER", "GITHUB ACTIONS", "AWS"],
+        "marquee_yellow": ["đọc log là chính", "test trước khi merge", "deploy xong mới ngủ", "sở thích: code và đá bóng"],
         "about_eyebrow": "Giới thiệu",
         "about_h2_pre": "Xin chào, mình là ",
         "about_h2_hl": "Bàn Hữu Sự",
         "about_h2_post": ".",
         "polaroid_cap": "Hữu Sự, 2026",
-        "lead": "Sinh viên năm cuối ngành Công nghệ thông tin tại ICTU. Mình thích làm web, tự động hóa trình duyệt và đang tìm hiểu bảo mật web. Các dự án bên dưới mình làm cùng AI coding agent, còn phần yêu cầu, review, kiểm thử, triển khai và sửa lỗi là việc của mình.",
-        "about_tags": ["Web Dev", "Automation", "Web Security"],
-        "tools_label": "Công cụ chính:",
-        "tools_list": "TypeScript, Java, Spring Boot, React, Playwright, Docker, AWS EC2",
+        "lead": "Sinh viên năm cuối ngành Công nghệ thông tin tại ICTU, hiện thực tập Web Backend tại CodeGym. Mình tập trung vào backend với Java và Spring Boot: thiết kế RESTful API, cơ sở dữ liệu MySQL, xác thực và phân quyền. Mình cũng làm frontend React khi cần và tự triển khai sản phẩm lên server bằng Docker và GitHub Actions.",
+        "lead_note": "Mình có dùng AI coding agent trong một số dự án; phần thiết kế, review, kiểm thử và triển khai do mình chịu trách nhiệm.",
+        "about_tags": ["Backend", "Java · Spring Boot", "REST API", "Docker"],
         "facts": [
             {"val": "3.66/4.0", "num": 3.66, "dec": 2, "suffix": "/4.0", "label": "GPA tại ICTU"},
             {"val": "Giải Ba", "label": "ICTU Online Judge 2024"},
-            {"val": "2 sản phẩm", "num": 2, "dec": 0, "suffix": " sản phẩm", "label": "đang chạy thật trên AWS"},
-            {"val": "6/2026", "label": "bắt đầu thực tập tại CodeGym"},
+            {"val": "6/2026", "label": "Bắt đầu thực tập Web Backend tại CodeGym"},
+            {"val": "2 sản phẩm", "num": 2, "dec": 0, "suffix": " sản phẩm", "label": "Đang chạy thật trên AWS EC2"},
         ],
         "proj_eyebrow": "Dự án",
         "proj_h2": "Những gì mình đã làm",
@@ -77,80 +76,81 @@ TEXT = {
         "modal_close": "Đóng",
         "projects": [
             {
-                "id": "websec",
-                "name": "WebSec Check", "meta": "Dự án cá nhân · 12/2026",
-                "summary": "Công cụ chấm điểm cấu hình bảo mật web A–F bằng Playwright & kiểm tra dấu vân tay trình duyệt.",
-                "cover": "websec-home.webp", "cover_alt": "Trang chủ WebSec Check",
-                "shots": [
-                    {"img": "websec-home.webp", "alt": "Trang chủ WebSec Check (Tiếng Việt)", "label": "Trang chủ (VI)", "w": 1200, "h": 743},
-                    {"img": "websec-home-en.webp", "alt": "Trang chủ WebSec Check (Tiếng Anh)", "label": "Trang chủ (EN)", "w": 1200, "h": 743},
-                    {"img": "websec-result.webp", "alt": "Kết quả chấm điểm cấu hình bảo mật A–F trên WebSec Check", "label": "Kết quả quét", "w": 1200, "h": 743},
-                    {"img": "websec-fingerprint.webp", "alt": "Trang kiểm tra dấu vân tay trình duyệt và rò rỉ WebRTC", "label": "Vân tay & WebRTC", "w": 1200, "h": 743},
-                ],
-                "points": [
-                    "Công cụ dùng Playwright mở website bằng Chromium thật và chấm điểm cấu hình bảo mật A–F: HTTPS, security header, cookie, mixed content, kèm cấu hình gợi ý để sửa.",
-                    "Trang kiểm tra rò rỉ IP qua WebRTC, múi giờ và báo cáo dấu vân tay trình duyệt, chạy hoàn toàn phía trình duyệt người dùng.",
-                    "Tìm hiểu và áp dụng chống SSRF nhiều lớp; tự cấu hình AppArmor và seccomp để chạy Chromium có sandbox trong Docker.",
-                    "Tự deploy lên AWS EC2 qua GitHub Actions và OIDC, tự debug các lỗi khi triển khai.",
-                ],
-                "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2", "GitHub Actions"],
-                "links": [("Xem trực tiếp", "https://websec.shyit.id.vn/vi", True), ("Mã nguồn", "https://github.com/dargits/websec-check", False)],
-            },
-            {
                 "id": "stayaway",
-                "name": "StayAway (Roomi)", "meta": "Dự án nhóm · Thực tập tại CodeGym · 2026",
-                "summary": "Hệ thống quản lý khách sạn & homestay: đặt phòng, sơ đồ tầng, phân quyền 5 vai trò và CI/CD trên AWS.",
+                "name": "StayAway — Hệ thống quản lý cơ sở lưu trú (PMS)",
+                "short_name": "StayAway (PMS)",
+                "meta": "Dự án nhóm · Thực tập tại CodeGym · 2026",
+                "summary": "Hệ thống quản lý cơ sở lưu trú: RESTful API Spring Boot, đặt phòng, phân quyền theo vai trò, JUnit/Mockito & CI/CD trên AWS EC2.",
                 "cover": "roomi-home.webp", "cover_alt": "Trang chủ đặt phòng StayAway",
                 "shots": [
                     {"img": "roomi-home.webp", "alt": "Trang chủ đặt phòng StayAway", "label": "Trang đặt phòng", "w": 1200, "h": 750},
                     {"img": "roomi-room-map.webp", "alt": "Sơ đồ phòng theo tầng trong trang quản trị StayAway", "label": "Sơ đồ phòng", "w": 1200, "h": 750},
                 ],
                 "points": [
-                    "Tham gia xây dựng hệ thống quản lý khách sạn, homestay: đặt phòng và kiểm tra trùng lịch, check-in/out, hóa đơn, housekeeping, báo cáo doanh thu.",
-                    "Phân quyền 5 vai trò kiểm tra phía server, che CCCD/SĐT theo quyền, xác thực bằng session token lưu phía server.",
-                    "Tự cấu hình Docker, CI/CD GitHub Actions và triển khai lên AWS EC2 với HTTPS.",
+                    "Xây dựng RESTful API theo kiến trúc phân tầng với Spring Boot và Spring Data JPA; làm việc nhóm theo Git flow, pull request và Jira.",
+                    "Nghiệp vụ: đặt phòng và kiểm tra trùng lịch, check-in/check-out, đặt cọc theo hạng phòng, hóa đơn và chiết khấu, housekeeping, báo cáo doanh thu (ADR, RevPAR).",
+                    "Bảo mật: xác thực bằng session token lưu phía server, phân quyền theo vai trò, che dữ liệu nhạy cảm (CCCD, SĐT) theo quyền, ghi audit log.",
+                    "Kiểm thử bằng JUnit 5 và Mockito; đóng gói Docker, CI/CD bằng GitHub Actions, chạy trên AWS EC2 với HTTPS.",
                 ],
-                "tags": ["Java 17", "Spring Boot", "MySQL", "React", "TypeScript", "Docker", "AWS EC2"],
+                "tags": ["Java 17", "Spring Boot 3", "Spring Data JPA", "MySQL 8", "React 18", "Docker", "GitHub Actions", "AWS EC2"],
                 "links": [("Xem trực tiếp", "https://stay.shyit.id.vn", True), ("Mã nguồn", "https://github.com/dargits/roomi", False)],
+            },
+            {
+                "id": "websec",
+                "name": "WebSec Check — Công cụ kiểm tra cấu hình bảo mật website",
+                "short_name": "WebSec Check",
+                "meta": "Dự án cá nhân · 12/2026",
+                "summary": "Dùng Playwright chấm điểm cấu hình bảo mật A–F, kiểm tra WebRTC & dấu vân tay trình duyệt, chạy sandbox trên AWS EC2.",
+                "cover": "websec-home.webp", "cover_alt": "Trang chủ WebSec Check",
+                "shots": [
+                    {"img": "websec-home.webp", "alt": "Trang chủ WebSec Check", "label": "Trang chủ", "w": 1200, "h": 743},
+                    {"img": "websec-result.webp", "alt": "Kết quả chấm điểm cấu hình bảo mật A–F trên WebSec Check", "label": "Kết quả quét", "w": 1200, "h": 743},
+                    {"img": "websec-fingerprint.webp", "alt": "Trang kiểm tra dấu vân tay trình duyệt và rò rỉ WebRTC", "label": "Vân tay & WebRTC", "w": 1200, "h": 743},
+                ],
+                "points": [
+                    "Dùng Playwright mở website bằng Chromium thật, chấm điểm A–F cho HTTPS, security header, cookie, mixed content và gợi ý cách sửa.",
+                    "Thêm trang kiểm tra rò rỉ IP qua WebRTC, múi giờ và dấu vân tay trình duyệt, chạy hoàn toàn phía người dùng.",
+                    "Chống SSRF nhiều lớp; chạy Chromium có sandbox trong Docker trên AWS EC2, deploy bằng GitHub Actions + OIDC.",
+                ],
+                "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2"],
+                "links": [("Xem trực tiếp", "https://websec.shyit.id.vn/vi", True), ("Mã nguồn", "https://github.com/dargits/websec-check", False)],
             },
         ],
         "skills_eyebrow": "Kỹ năng",
         "skills_h2": "Công nghệ mình đã dùng",
         "skills": [
-            ("Frontend", "cơ bản", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"]),
-            ("Backend", "", ["Java", "Spring Boot", "PHP", "Node.js/Express (cơ bản)", "REST API"]),
-            ("Tự động hóa & kiểm thử", "", ["Playwright", "JUnit 5", "Mockito", "Vitest"]),
-            ("Bảo mật web", "đang tìm hiểu", ["OWASP Top 10", "SSRF", "XSS", "Security headers", "RBAC"]),
-            ("Hạ tầng", "", ["Linux", "Docker", "Nginx", "GitHub Actions", "AWS EC2"]),
-            ("Dữ liệu & công cụ", "", ["MySQL", "Git", "Postman", "Jira"]),
+            ("Backend", ["Java", "Spring Boot", "Spring Data JPA", "PHP", "RESTful API", "MVC"]),
+            ("Cơ sở dữ liệu", ["MySQL"]),
+            ("Bảo mật & xác thực", ["Session/Token-based Authentication", "Phân quyền theo vai trò"]),
+            ("Kiểm thử", ["JUnit 5", "Mockito", "Postman"]),
+            ("Frontend", ["HTML", "CSS", "JavaScript", "TypeScript", "React (mức cơ bản)"]),
+            ("Công cụ & triển khai", ["Git", "Maven", "Docker", "GitHub Actions", "Linux", "Nginx", "AWS EC2"]),
         ],
-        "ai_eyebrow": "Quy trình làm việc",
-        "ai_h2": "Làm cùng AI, nhưng tự chịu trách nhiệm",
-        "ai_sub": "Mình dùng AI coding agent (Antigravity, Claude) để viết phần lớn code. Điều mình học được nhiều nhất là cách đặt yêu cầu rõ ràng, đọc hiểu và kiểm tra lại những gì AI viết.",
-        "ai_steps": [
-            ("01", "Viết yêu cầu", "chia nhỏ thành mốc", "Viết yêu cầu chi tiết, chia việc thành từng mốc rõ ràng trước khi để AI sinh code."),
-            ("02", "Review code", "soi kỹ phần bảo mật", "Đọc hiểu từng thay đổi, đặc biệt các phần liên quan xác thực, phân quyền và bảo mật."),
-            ("03", "Kiểm thử thật", "test trước khi merge", "Chạy test tự động và tự kiểm tra trực tiếp trên môi trường thật trước khi gộp nhánh."),
-            ("04", "Deploy & sửa lỗi", "đọc log là chính", "Tự triển khai lên AWS EC2, đọc log và xử lý các sự cố phát sinh khi chạy thực tế."),
+        "proc_eyebrow": "Quy trình",
+        "proc_h2": "Cách mình làm một tính năng",
+        "proc_steps": [
+            ("01", "Hiểu yêu cầu", "nghiệp vụ & luồng dữ liệu", "Đọc kỹ nghiệp vụ, vẽ luồng xử lý và các trường hợp biên trước khi code."),
+            ("02", "Thiết kế", "API & database", "Thiết kế endpoint, DTO và bảng dữ liệu; nghĩ trước về phân quyền."),
+            ("03", "Code & kiểm thử", "review từng phần", "Viết code theo tầng, test bằng JUnit/Mockito và Postman, review kỹ cả code do AI gợi ý."),
+            ("04", "Triển khai", "Docker & CI/CD", "Đóng gói Docker, chạy pipeline GitHub Actions, đọc log và sửa lỗi trên server thật."),
         ],
-        "log_title": "Vài lỗi mình đã tự xử lý",
-        "log_cmd": "cat ~/debug-notes.log",
-        "log_status": "ĐÃ SỬA",
-        "ai_right": [
-            ("oidc", "GitHub OIDC bị từ chối vì định dạng sub mới có ID"),
-            ("sandbox", "Chromium không chạy với sandbox do AppArmor trên Ubuntu 26.04"),
-            ("disk", "Server hết dung lượng ổ đĩa khi pull Docker image"),
-            ("proxy", "App nhận sai IP người dùng vì cấu hình proxy trong Docker"),
+        "log_title": "Vài lỗi mình đã tự xử lý khi deploy",
+        "log_cmd": "cat ~/deploy-debug.log",
+        "deploy_fixes": [
+            ("Server hết dung lượng ổ đĩa khi pull Docker image", "dọn image cũ trước khi pull."),
+            ("GitHub Actions bị AWS từ chối quyền (OIDC)", "đọc claim của token và sửa trust policy."),
+            ("Chromium không chạy được sandbox trên Ubuntu 26.04", "viết AppArmor và seccomp profile riêng."),
+            ("App ghi nhận sai IP người dùng sau proxy trong Docker", "cấu hình lại trust proxy."),
         ],
         "journey_eyebrow": "Hành trình",
         "journey_h2": "Học tập và kinh nghiệm",
         "journey": [
-            ("6/2026 – nay", "Thực tập sinh Web Backend · CodeGym", "Phát triển dự án StayAway theo nhóm, làm việc với Git flow, Jira và pull request."),
-            ("2023 – 2027", "Đại học Công nghệ Thông tin và Truyền thông (ICTU)", "Ngành Công nghệ thông tin, GPA 3.66/4.0. Giải Ba ICTU Online Judge 2024."),
+            ("6/2026 – nay", "Thực tập sinh Web Backend · CodeGym", "Phát triển StayAway theo nhóm với Git flow, Jira và pull request."),
+            ("2023 – 2027", "Đại học Công nghệ Thông tin và Truyền thông (ICTU)", "Ngành Công nghệ thông tin, GPA 3.66/4.0, Giải Ba ICTU Online Judge 2024."),
         ],
         "contact_eyebrow": "Liên hệ",
         "contact_h2": "Cùng làm việc nhé",
-        "contact_p": "Mình đang tìm cơ hội thực tập Web Developer / Automation tại Thái Nguyên. Rất vui được nhận email của bạn.",
+        "contact_p": "Mình đang tìm cơ hội thực tập hoặc fresher Backend / Web Developer. Rất vui được nhận email của bạn.",
         "copy_email": "Copy email",
         "copied": "Đã copy!",
         "footer_word": "HỮU SỰ",
@@ -159,124 +159,124 @@ TEXT = {
     },
     "en": {
         "lang": "en", "locale": "en_US", "path": "/en/", "other": "/", "other_label": "VI",
-        "title": "Ban Huu Su — Web Developer | Portfolio",
-        "desc": "Portfolio of Ban Huu Su, a final-year IT student at ICTU (Thai Nguyen, Vietnam): web projects, browser automation with Playwright and learning web security.",
+        "title": "Ban Huu Su — Backend Developer (Java / Spring Boot) | Portfolio",
+        "desc": "Portfolio of Ban Huu Su, final-year IT student at ICTU and Web Backend intern at CodeGym. Projects with Java Spring Boot, React, Docker, and AWS.",
         "skip": "Skip to content",
         "nav": [("#about", "About"), ("#projects", "Projects"), ("#skills", "Skills"), ("#process", "Process"), ("#journey", "Journey")],
         "nav_cta_href": "#contact",
-        "nav_cta": "Get in touch",
+        "nav_cta": "Contact",
         "menu_label": "Open menu",
-        "hero_aria": "Portfolio of Ban Huu Su",
-        "hero_roles": ["Web Developer", "Automation"],
+        "hero_aria": "Portfolio of Ban Huu Su — Backend Developer",
+        "hero_roles": ["Backend Developer", "Java · Spring Boot", "Web Developer"],
         "hero_scroll": "Scroll to explore",
-        "hero_badge": "OPEN TO INTERNSHIP • 2026 • ",
+        "hero_badge": "OPEN TO WORK • 2026 • ",
         "notes": {
             "id": "Huu Su · Thai Nguyen · ICTU '27",
             "todo_title": "Today's to-do",
-            "todo_done": ["deploy WebSec to EC2", "enable Chromium sandbox"],
+            "todo_done": ["write booking API", "deploy to EC2"],
             "todo_now": "find an internship (in progress)",
             "quote": "“Read the logs first, guess later.”",
-            "status": "Open to internship · Web Dev / Automation",
+            "status": "Open to internship · Backend / Web Dev",
         },
-        "marquee_dark": ["REACT", "NODE.JS", "TYPESCRIPT", "PLAYWRIGHT", "SPRING BOOT", "DOCKER", "AWS"],
-        "marquee_yellow": ["read the logs first", "test before merging", "deploy before sleep", "fueled by coffee"],
+        "marquee_dark": ["JAVA", "SPRING BOOT", "MYSQL", "REST API", "REACT", "DOCKER", "GITHUB ACTIONS", "AWS"],
+        "marquee_yellow": ["read the logs first", "test before merging", "deploy before sleep", "hobbies: coding & football"],
         "about_eyebrow": "About",
         "about_h2_pre": "Hi, I'm ",
         "about_h2_hl": "Ban Huu Su",
         "about_h2_post": ".",
         "polaroid_cap": "Huu Su, 2026",
-        "lead": "Final-year Information Technology student at ICTU, Vietnam. I enjoy building web apps and browser automation, and I'm learning web security. I build my projects together with AI coding agents; writing the requirements, reviewing, testing, deploying and fixing issues is my job.",
-        "about_tags": ["Web Dev", "Automation", "Web Security"],
-        "tools_label": "Core stack:",
-        "tools_list": "TypeScript, Java, Spring Boot, React, Playwright, Docker, AWS EC2",
+        "lead": "Final-year Information Technology student at ICTU, currently a Web Backend intern at CodeGym. I focus on backend development with Java and Spring Boot: designing RESTful APIs, MySQL databases, authentication, and authorization. I also work on React frontends when needed and deploy applications to servers with Docker and GitHub Actions.",
+        "lead_note": "I use AI coding agents in some projects; design, review, testing, and deployment remain my responsibility.",
+        "about_tags": ["Backend", "Java · Spring Boot", "REST API", "Docker"],
         "facts": [
             {"val": "3.66/4.0", "num": 3.66, "dec": 2, "suffix": "/4.0", "label": "GPA at ICTU"},
             {"val": "3rd prize", "label": "ICTU Online Judge 2024"},
-            {"val": "2 products", "num": 2, "dec": 0, "suffix": " products", "label": "running live on AWS"},
-            {"val": "06/2026", "label": "started internship at CodeGym"},
+            {"val": "06/2026", "label": "Started Web Backend internship at CodeGym"},
+            {"val": "2 products", "num": 2, "dec": 0, "suffix": " products", "label": "Running live on AWS EC2"},
         ],
         "proj_eyebrow": "Projects",
         "proj_h2": "Things I've built",
         "proj_sub": "Both projects are open source on GitHub and running live on AWS EC2.",
         "proj_hint": "click a card to inspect details & screenshots",
-        "proj_open": "View case study",
+        "proj_open": "View details",
         "modal_close": "Close",
         "projects": [
             {
+                "id": "stayaway",
+                "name": "StayAway — Property Management System (PMS)",
+                "short_name": "StayAway (PMS)",
+                "meta": "Team project · Internship at CodeGym · 2026",
+                "summary": "Property management platform: layered Spring Boot REST API, bookings, role-based access, JUnit/Mockito & AWS EC2 CI/CD.",
+                "cover": "roomi-home.webp", "cover_alt": "StayAway booking home page",
+                "shots": [
+                    {"img": "roomi-home.webp", "alt": "StayAway booking home page", "label": "Booking Home", "w": 1200, "h": 750},
+                    {"img": "roomi-room-map.webp", "alt": "StayAway admin room map by floor", "label": "Room Map", "w": 1200, "h": 750},
+                ],
+                "points": [
+                    "Built layered RESTful APIs with Spring Boot and Spring Data JPA; collaborated using Git flow, pull requests, and Jira.",
+                    "Core workflows: bookings with overlap checks, check-in/check-out, room-tier deposits, invoices and discounts, housekeeping, and revenue reports (ADR, RevPAR).",
+                    "Security: server-side session token authentication, role-based access control, masking sensitive data (ID/phone) by role, and audit logging.",
+                    "Tested with JUnit 5 and Mockito; containerized with Docker, automated CI/CD via GitHub Actions, and deployed on AWS EC2 with HTTPS.",
+                ],
+                "tags": ["Java 17", "Spring Boot 3", "Spring Data JPA", "MySQL 8", "React 18", "Docker", "GitHub Actions", "AWS EC2"],
+                "links": [("Live demo", "https://stay.shyit.id.vn", True), ("Source code", "https://github.com/dargits/roomi", False)],
+            },
+            {
                 "id": "websec",
-                "name": "WebSec Check", "meta": "Personal project · Dec 2026",
-                "summary": "Playwright-powered A–F web security scanner plus client-side browser fingerprint & WebRTC leak checker.",
+                "name": "WebSec Check — Website Security Configuration Checker",
+                "short_name": "WebSec Check",
+                "meta": "Personal project · Dec 2026",
+                "summary": "Playwright-powered A–F security scanner, client-side WebRTC & browser fingerprint checks, sandboxed on AWS EC2.",
                 "cover": "websec-home-en.webp", "cover_alt": "WebSec Check home page",
                 "shots": [
-                    {"img": "websec-home-en.webp", "alt": "WebSec Check home page (English)", "label": "Home (EN)", "w": 1200, "h": 743},
-                    {"img": "websec-home.webp", "alt": "WebSec Check home page (Vietnamese)", "label": "Home (VI)", "w": 1200, "h": 743},
+                    {"img": "websec-home-en.webp", "alt": "WebSec Check home page", "label": "Home", "w": 1200, "h": 743},
                     {"img": "websec-result.webp", "alt": "WebSec Check A–F security configuration scan result", "label": "Scan Result", "w": 1200, "h": 743},
                     {"img": "websec-fingerprint.webp", "alt": "Browser fingerprint and WebRTC IP leak report", "label": "Fingerprint & WebRTC", "w": 1200, "h": 743},
                 ],
                 "points": [
-                    "A tool that opens a website in real Chromium with Playwright and grades its security configuration A–F: HTTPS, security headers, cookies, mixed content, with suggested fixes.",
-                    "Pages that check WebRTC IP leaks, timezone consistency and browser fingerprinting, running entirely in the visitor's browser.",
-                    "Learned and applied multi-layer SSRF protection; configured AppArmor and seccomp to run Chromium with its sandbox inside Docker.",
-                    "Deployed to AWS EC2 with GitHub Actions and OIDC, and debugged the deployment issues myself.",
+                    "Uses Playwright to open websites in real Chromium, grading HTTPS, security headers, cookies, and mixed content A–F with suggested fixes.",
+                    "Includes client-side pages for WebRTC IP leak checks, timezone consistency, and browser fingerprinting.",
+                    "Multi-layer SSRF protection; runs sandboxed Chromium in Docker on AWS EC2, deployed with GitHub Actions + OIDC.",
                 ],
-                "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2", "GitHub Actions"],
+                "tags": ["TypeScript", "Node.js", "React", "Playwright", "Docker", "AWS EC2"],
                 "links": [("Live demo", "https://websec.shyit.id.vn/en", True), ("Source code", "https://github.com/dargits/websec-check", False)],
-            },
-            {
-                "id": "stayaway",
-                "name": "StayAway (Roomi)", "meta": "Team project · Internship at CodeGym · 2026",
-                "summary": "Hotel & homestay management platform: bookings, floor room map, 5-role RBAC and AWS EC2 CI/CD.",
-                "cover": "roomi-home.webp", "cover_alt": "StayAway booking home page",
-                "shots": [
-                    {"img": "roomi-home.webp", "alt": "StayAway booking home page", "label": "Booking Home", "w": 1200, "h": 750},
-                    {"img": "roomi-room-map.webp", "alt": "StayAway admin room map by floor", "label": "Admin Room Map", "w": 1200, "h": 750},
-                ],
-                "points": [
-                    "Helped build a management system for hotels and homestays: bookings with overlap checks, check-in/out, invoices, housekeeping, revenue reports.",
-                    "Five roles checked on the server, masking of ID card and phone numbers by role, server-side session tokens.",
-                    "Set up Docker, GitHub Actions CI/CD and deployment to AWS EC2 with HTTPS.",
-                ],
-                "tags": ["Java 17", "Spring Boot", "MySQL", "React", "TypeScript", "Docker", "AWS EC2"],
-                "links": [("Live demo", "https://stay.shyit.id.vn", True), ("Source code", "https://github.com/dargits/roomi", False)],
             },
         ],
         "skills_eyebrow": "Skills",
         "skills_h2": "Technologies I've used",
         "skills": [
-            ("Frontend", "basic", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"]),
-            ("Backend", "", ["Java", "Spring Boot", "PHP", "Node.js/Express (basic)", "REST API"]),
-            ("Automation & testing", "", ["Playwright", "JUnit 5", "Mockito", "Vitest"]),
-            ("Web security", "learning", ["OWASP Top 10", "SSRF", "XSS", "Security headers", "RBAC"]),
-            ("Infrastructure", "", ["Linux", "Docker", "Nginx", "GitHub Actions", "AWS EC2"]),
-            ("Data & tools", "", ["MySQL", "Git", "Postman", "Jira"]),
+            ("Backend", ["Java", "Spring Boot", "Spring Data JPA", "PHP", "RESTful API", "MVC"]),
+            ("Database", ["MySQL"]),
+            ("Security & Auth", ["Session/Token-based Authentication", "Role-based access control"]),
+            ("Testing", ["JUnit 5", "Mockito", "Postman"]),
+            ("Frontend", ["HTML", "CSS", "JavaScript", "TypeScript", "React (basic)"]),
+            ("Tools & Deployment", ["Git", "Maven", "Docker", "GitHub Actions", "Linux", "Nginx", "AWS EC2"]),
         ],
-        "ai_eyebrow": "Process",
-        "ai_h2": "Working with AI, owning the result",
-        "ai_sub": "I use AI coding agents (Antigravity, Claude) to write most of the code. What I learned most is how to give clear requirements and how to read and verify what the AI writes.",
-        "ai_steps": [
-            ("01", "Write specs", "split into milestones", "Write detailed requirements and break work into clear milestones before generating code."),
-            ("02", "Review code", "check security closely", "Read and verify generated code, especially auth, permissions and security logic."),
-            ("03", "Real testing", "verify before merge", "Run automated tests and verify behavior on the real server before merging."),
-            ("04", "Deploy & fix", "read the logs first", "Deploy to AWS EC2, read production logs and fix issues when things break."),
+        "proc_eyebrow": "Process",
+        "proc_h2": "How I build a feature",
+        "proc_steps": [
+            ("01", "Understand specs", "business logic & data flow", "Read requirements carefully, map out flows and edge cases before writing code."),
+            ("02", "Design", "API & database", "Design endpoints, DTOs, and database tables; plan access control upfront."),
+            ("03", "Code & test", "review every layer", "Write layered code, test with JUnit/Mockito and Postman, and carefully review AI-assisted code."),
+            ("04", "Deploy", "Docker & CI/CD", "Containerize with Docker, run GitHub Actions pipelines, read logs, and fix issues on the live server."),
         ],
-        "log_title": "Issues I debugged myself",
-        "log_cmd": "cat ~/debug-notes.log",
-        "log_status": "FIXED",
-        "ai_right": [
-            ("oidc", "GitHub OIDC rejected because of the new ID-based sub claim"),
-            ("sandbox", "Chromium failing to start with its sandbox under AppArmor on Ubuntu 26.04"),
-            ("disk", "Server running out of disk while pulling Docker images"),
-            ("proxy", "Wrong client IP because of the proxy setup inside Docker"),
+        "log_title": "Deployment issues I debugged myself",
+        "log_cmd": "cat ~/deploy-debug.log",
+        "deploy_fixes": [
+            ("Server ran out of disk space while pulling Docker images", "cleaned up old images before pulling."),
+            ("GitHub Actions denied by AWS (OIDC)", "inspected token claims and fixed the trust policy."),
+            ("Chromium failed to run with sandbox on Ubuntu 26.04", "wrote custom AppArmor and seccomp profiles."),
+            ("App logged wrong client IP behind Docker proxy", "reconfigured trust proxy settings."),
         ],
         "journey_eyebrow": "Journey",
         "journey_h2": "Education and experience",
         "journey": [
-            ("Jun 2026 – now", "Web Backend Intern · CodeGym", "Building the StayAway project in a team with Git flow, Jira and pull requests."),
-            ("2023 – 2027", "University of Information and Communication Technology (ICTU)", "Information Technology, GPA 3.66/4.0. Third prize, ICTU Online Judge 2024."),
+            ("Jun 2026 – now", "Web Backend Intern · CodeGym", "Building StayAway in a team using Git flow, Jira, and pull requests."),
+            ("2023 – 2027", "University of Information and Communication Technology (ICTU)", "Information Technology, GPA 3.66/4.0, Third prize at ICTU Online Judge 2024."),
         ],
         "contact_eyebrow": "Contact",
         "contact_h2": "Let's work together",
-        "contact_p": "I'm looking for a Web Developer / Automation internship in Thai Nguyen. I'd be happy to hear from you.",
+        "contact_p": "I'm looking for a Backend / Web Developer internship or fresher opportunity. I'd be happy to hear from you.",
         "copy_email": "Copy email",
         "copied": "Copied!",
         "footer_word": "HUU SU",
@@ -304,6 +304,19 @@ def split_letters(word, start_delay=0, stamp_o=False):
     return "".join(out)
 
 
+def fact_html(f, i):
+    attrs = ""
+    if "num" in f:
+        attrs = f' data-count="{f["num"]}" data-dec="{f["dec"]}" data-suffix="{e(f["suffix"])}"'
+    return (
+        f'<div class="fact reveal" data-delay="{i * 80}">'
+        f'<div class="fact-num-wrap"><span class="fact-hl" aria-hidden="true"></span>'
+        f'<b class="fact-val"{attrs}>{e(f["val"])}</b></div>'
+        f'<span class="fact-label">{e(f["label"])}</span>'
+        f'</div>'
+    )
+
+
 def project_card_and_modal(p, t, base, idx):
     angle = "-1.6deg" if idx == 0 else "1.8deg"
     fastener = '<span class="pin pin-red" aria-hidden="true"></span>' if idx == 0 else '<span class="tape tape-top" aria-hidden="true"></span>'
@@ -329,17 +342,18 @@ def project_card_and_modal(p, t, base, idx):
             f'{e(s["label"])}</button>'
         )
 
+    cover_h = p["shots"][0]["h"]
     card = (
         f'<article class="polaroid project-polaroid reveal" style="--r:{angle}" data-delay="{idx * 100}">'
         f'{fastener}'
         f'<button class="polaroid-trigger" type="button" data-open-modal="modal-{p["id"]}" aria-haspopup="dialog" aria-controls="modal-{p["id"]}">'
         f'<div class="polaroid-frame">'
-        f'<img src="{base}assets/img/{p["cover"]}" alt="{e(p["cover_alt"])}" width="1200" height="{743 if idx == 0 else 750}" loading="lazy" decoding="async">'
+        f'<img src="{base}assets/img/{p["cover"]}" alt="{e(p["cover_alt"])}" width="1200" height="{cover_h}" loading="lazy" decoding="async">'
         f'</div>'
         f'<div class="polaroid-foot">'
         f'<div>'
         f'<p class="project-meta">{e(p["meta"])}</p>'
-        f'<h3 class="hand project-title">{e(p["name"])}</h3>'
+        f'<h3 class="hand project-title">{e(p["short_name"])}</h3>'
         f'<p class="project-summary">{e(p["summary"])}</p>'
         f'</div>'
         f'<span class="circle-arrow" aria-hidden="true">{ICON["arrow_ne"]}</span>'
@@ -366,7 +380,7 @@ def project_card_and_modal(p, t, base, idx):
         f'</div>'
         f'<div class="modal-gallery" data-modal-gallery>'
         f'<div class="modal-stage">{"".join(imgs)}</div>'
-        f'<div class="modal-tabs" role="group" aria-label="{e(p["name"])} screenshots">{"".join(tabs)}</div>'
+        f'<div class="modal-tabs" role="group" aria-label="{e(p["short_name"])} screenshots">{"".join(tabs)}</div>'
         f'</div>'
         f'<ul class="case-points">{points}</ul>'
         f'<div class="modal-tags">{all_tags}</div>'
@@ -377,19 +391,6 @@ def project_card_and_modal(p, t, base, idx):
     return card, modal
 
 
-def fact_html(f, i):
-    attrs = ""
-    if "num" in f:
-        attrs = f' data-count="{f["num"]}" data-dec="{f["dec"]}" data-suffix="{e(f["suffix"])}"'
-    return (
-        f'<div class="fact reveal" data-delay="{i * 80}">'
-        f'<div class="fact-num-wrap"><span class="fact-hl" aria-hidden="true"></span>'
-        f'<b class="fact-val"{attrs}>{e(f["val"])}</b></div>'
-        f'<span class="fact-label">{e(f["label"])}</span>'
-        f'</div>'
-    )
-
-
 def page(t):
     base = "/"
     ids = [a[1:] for a, _ in t["nav"]]
@@ -398,7 +399,6 @@ def page(t):
     nav_links = "".join(f'<li><a class="nav-link" href="{a}">{e(l)}</a></li>' for a, l in t["nav"])
     footer_nav = "".join(f'<a href="{a}">{e(l)}</a>' for a, l in t["nav"]) + f'<a href="#{contact_id}">{e(t["contact_eyebrow"])}</a>'
 
-    # Marquee duplicated for seamless infinite CSS loop
     m_dark_items = "".join(f'<span>{e(x)}</span><span class="m-star" aria-hidden="true">✦</span>' for x in t["marquee_dark"])
     m_yellow_items = "".join(f'<span>“{e(x)}”</span><span class="m-star-ink" aria-hidden="true">✦</span>' for x in t["marquee_yellow"])
 
@@ -418,10 +418,10 @@ def page(t):
         f'<span class="skill-num">0{i + 1}</span>'
         f'<span class="skill-ico" aria-hidden="true">{ICON[SKILL_ICONS[i % len(SKILL_ICONS)]]}</span>'
         f'</div>'
-        f'<h3>{e(name)}{f" <span class=skill-lvl>({e(lvl)})</span>" if lvl else ""}</h3>'
-        f'<ul class="skill-list">{"".join(f"<li>{e(item)}</li>" for item in items)}</ul>'
+        f'<h3>{e(name)}</h3>'
+        f'<div class="skill-chips">{"".join(f"<span class=skill-chip>{e(item)}</span>" for item in items)}</div>'
         f'</article>'
-        for i, (name, lvl, items) in enumerate(t["skills"])
+        for i, (name, items) in enumerate(t["skills"])
     )
 
     steps_html = "".join(
@@ -431,16 +431,17 @@ def page(t):
         f'<p class="hand proc-sub">{e(sub)}</p>'
         f'<p class="proc-desc">{e(desc)}</p>'
         f'</div>'
-        for i, (num, title, sub, desc) in enumerate(t["ai_steps"])
+        for i, (num, title, sub, desc) in enumerate(t["proc_steps"])
     )
 
     log_lines = "".join(
         f'<div class="log-line" data-log-line>'
-        f'<span class="log-tag">[{e(tag)}]</span> '
-        f'<span class="log-msg">{e(msg)}</span> '
-        f'<span class="log-ok">{e(t["log_status"])}</span>'
+        f'<span class="log-x" aria-hidden="true">✗</span> '
+        f'<span class="log-prob">{e(prob)}</span> '
+        f'<span class="log-arr" aria-hidden="true">→</span> '
+        f'<span class="log-fix"><span class="log-check" aria-hidden="true">✓</span> {e(fix)}</span>'
         f'</div>'
-        for tag, msg in t["ai_right"]
+        for prob, fix in t["deploy_fixes"]
     )
 
     journey_html = "".join(
@@ -462,10 +463,11 @@ def page(t):
     ld = {
         "@context": "https://schema.org", "@type": "Person",
         "name": "Bàn Hữu Sự", "alternateName": "Ban Huu Su", "url": url,
-        "jobTitle": "Web Developer", "email": f"mailto:{EMAIL}",
+        "jobTitle": "Backend Developer (Java / Spring Boot)", "email": f"mailto:{EMAIL}",
         "image": SITE + "/assets/img/avatar.webp",
         "address": {"@type": "PostalAddress", "addressLocality": "Thái Nguyên", "addressCountry": "VN"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "ICTU"},
+        "knowsAbout": ["Java", "Spring Boot", "Spring Data JPA", "MySQL", "RESTful API", "React", "Docker", "GitHub Actions", "AWS EC2"],
         "sameAs": [GITHUB],
     }
 
@@ -542,13 +544,11 @@ def page(t):
   <!-- ===== HERO ===== -->
   <section class="hero" data-hero>
     <div class="container hero-stage">
-      <!-- Red string connecting pinned notes (desktop) -->
       <svg class="hero-strings" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="none">
         <path class="draw-string" d="M165 92 C 330 22, 460 155, 620 78 C 780 12, 920 120, 1045 86" stroke="#D42A20" stroke-width="2.2" stroke-linecap="round"/>
         <path class="draw-string" d="M150 480 C 310 560, 480 440, 650 520 C 810 585, 930 470, 1060 495" stroke="#D42A20" stroke-width="2" stroke-linecap="round" opacity=".82"/>
       </svg>
 
-      <!-- Pinned Sticky Notes -->
       <aside class="sticky-note note-yellow hero-note n-tl" style="--r:-3deg;--d:360ms" data-parallax="14">
         <span class="pin pin-red" aria-hidden="true"></span>
         <p class="hand">{e(t["notes"]["id"])}</p>
@@ -573,7 +573,6 @@ def page(t):
         <p class="hand">{e(t["notes"]["status"])}</p>
       </aside>
 
-      <!-- Giant Stamp Title -->
       <div class="hero-center" data-parallax="6">
         <h1 class="hero-word" aria-label="{e(t["hero_aria"])}">
           <span class="hero-line">{split_letters("PORT", 0, stamp_o=True)}</span>
@@ -593,13 +592,12 @@ def page(t):
         </a>
       </div>
 
-      <!-- Rotating Circular Stamp Badge -->
       <div class="stamp-badge" aria-hidden="true">
         <svg viewBox="0 0 140 140" class="stamp-spin">
           <defs>
             <path id="badge-circle" d="M 70,70 m -48,0 a 48,48 0 1,1 96,0 a 48,48 0 1,1 -96,0"/>
           </defs>
-          <text font-size="8.6" font-weight="700" letter-spacing="1.4" fill="#161616">
+          <text font-size="9.4" font-weight="700" letter-spacing="1.7" fill="#161616">
             <textPath href="#badge-circle" startOffset="0%">{e(t["hero_badge"])}{e(t["hero_badge"])}</textPath>
           </text>
         </svg>
@@ -647,13 +645,13 @@ def page(t):
             {e(t["about_h2_pre"])}<span class="hl-wrap"><span class="hl-bar" aria-hidden="true"></span><span class="hl-text">{e(t["about_h2_hl"])}</span></span>{e(t["about_h2_post"])}
           </h2>
           <p class="lead">{e(t["lead"])}</p>
+          <p class="lead-note">{e(t["lead_note"])}</p>
           <div class="about-tags-row">
             <div class="about-tags">{about_tags}</div>
             <svg class="doodle-arrow" viewBox="0 0 74 32" fill="none" aria-hidden="true">
               <path class="draw-on-scroll" d="M4 22 C 22 26, 44 10, 66 14 M58 7 L68 14 L57 22" stroke="#D42A20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <p class="tools-line"><strong>{e(t["tools_label"])}</strong> {e(t["tools_list"])}</p>
         </div>
       </div>
 
@@ -695,13 +693,12 @@ def page(t):
     </div>
   </section>
 
-  <!-- ===== PROCESS (4 STEPS + TAPED DEBUG LOG PAPER) ===== -->
+  <!-- ===== PROCESS (4 STEPS + TAPED DEPLOY DEBUG LOG) ===== -->
   <section id="{ids[3]}" class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">{e(t["ai_eyebrow"])}</p>
-        <h2>{e(t["ai_h2"])}</h2>
-        <p class="sub">{e(t["ai_sub"])}</p>
+        <p class="eyebrow">{e(t["proc_eyebrow"])}</p>
+        <h2>{e(t["proc_h2"])}</h2>
       </div>
 
       <div class="process-grid">{steps_html}</div>
