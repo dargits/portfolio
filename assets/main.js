@@ -274,6 +274,43 @@
     }
   });
 
+  /* Lightbox for crisp full-size screenshot preview */
+  var lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    var lbImg = lightbox.querySelector('.lightbox-img');
+    var lbCap = lightbox.querySelector('.lightbox-cap');
+    var lbClose = lightbox.querySelector('.lightbox-close');
+    var lastFocus = null;
+
+    var closeLightbox = function () {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+
+    document.querySelectorAll('[data-gallery]').forEach(function (stage) {
+      stage.addEventListener('click', function () {
+        var active = stage.querySelector('.gallery-img.is-active') || stage.querySelector('.gallery-img');
+        if (!active || !lbImg) return;
+        lastFocus = document.activeElement;
+        lbImg.src = active.currentSrc || active.src;
+        lbImg.alt = active.alt || '';
+        if (lbCap) lbCap.textContent = active.alt || '';
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (lbClose) lbClose.focus();
+      });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+    });
+  }
+
   /* ------------------------------------------------------------------------
      8. Copy Email Button
      ------------------------------------------------------------------------ */

@@ -255,13 +255,13 @@ def project_html(p, base, idx):
         )
 
     browser_frame = (
-        f'<div class="project-media" data-tilt>'
+        f'<div class="project-media">'
         f'<div class="browser-frame">'
         f'<div class="browser-bar">'
         f'<span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
         f'<span class="browser-url">{e(p["url_display"])}</span>'
         f'</div>'
-        f'<div class="gallery-stage" data-gallery>{"".join(imgs)}</div>'
+        f'<div class="gallery-stage" data-gallery title="{e(p["name"])}">{"".join(imgs)}</div>'
         f'</div>'
         f'<div class="gallery-tabs" role="group" aria-label="{e(p["name"])} screenshots">{"".join(tabs)}</div>'
         f'</div>'
@@ -523,6 +523,13 @@ def page(t):
 </footer>
 
 <button class="top" type="button" aria-label="{e(t["top"])}" title="{e(t["top"])}">{ICON["arrow"]}</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close">{ICON["close"]}</button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" src="" alt="">
+    <figcaption class="lightbox-cap"></figcaption>
+  </figure>
+</div>
 </body>
 </html>
 '''
